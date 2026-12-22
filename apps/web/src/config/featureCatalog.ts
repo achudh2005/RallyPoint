@@ -34,6 +34,21 @@ export const PHASE_NAMES: Record<number, string> = {
   23: 'Security, Privacy & Fair Play',
   24: 'Admin, Coach & Organizer Tools',
   25: 'Futuristic: AR, VR, AI & Experimental',
+  26: 'Neural Biomechanics & Form Lab',
+  27: 'Smart Court & Spatial Intelligence',
+  28: 'Autonomous AI Match Director & Strategy',
+  29: 'Next-Gen Wearables, Smart Gear & IoT',
+  30: 'Hyper-Personalized Recovery & Longevity',
+  31: 'Immersive AR/VR & Spatial Training',
+  32: 'Social Metaverse, Community & Creator Studio',
+  33: 'Pro Tournament & League Automation',
+  34: 'Coach Academy & Talent Scouting',
+  35: 'Adaptive Accessibility & Inclusive Play',
+  36: 'Edge-First Performance, Sync & Resilience',
+  37: 'Privacy, Security & Anti-Cheat Integrity',
+  38: 'Smart Venue & Facility Operations',
+  39: 'Cross-Racket & Multi-Sport Intelligence',
+  40: 'Autonomous Agents, Plugins & Open Ecosystem',
 };
 
 const RAW_FEATURES: Array<[number, string, number, string, boolean?]> = [
@@ -285,9 +300,114 @@ const EXTRA_PHASE_LISTS: Record<number, string[]> = {
     'Tamper-Proof Certificates', 'Brain-Training Games', 'Focus Detection', 'Drone Footage Support',
     'Smart Shoe Integration', 'Personal Coach Avatar', 'Cross-Sport Mode', 'Plugin Marketplace',
   ],
+  26: [
+    'Kinetic Chain Sync', 'Wrist Pronation Speed', 'Jump-Smash Apex Height', 'Split-Step Reaction Latency',
+    'Racket Head Acceleration', 'Elbow Hyperextension Guard', 'Lunge Knee Angle', 'Shuttle Contact Height',
+    'Backhand Whip Torque', 'Recovery Stride Symmetry', 'Shoulder Rotation Velocity', 'Torso Lean Angle',
+    'Follow-Through Arc', 'Serve Toss Consistency', 'Deceptive Hold Timing', 'Foot-Plant Stability',
+    'Fatigue Gait Drift', 'Left/Right Balance Ratio', 'Court-Center Return Speed', 'Stroke Repeatability Index',
+  ],
+  27: [
+    '3D Shuttle Trajectory Arc', 'Net Tape Clearance Margin', 'Sideline Margin Heat', 'Deep-Line Accuracy Index',
+    'Cross-Court Angle Optimizer', 'Alley Trap Detector', 'Front-to-Back Transition Time', 'Doubles Rotation Gap Radar',
+    'Opponent Blind-Spot Map', 'Serve Receive Stance Predictor', 'Drift & AC Wind Compensation', 'Hall Lighting Glare Check',
+    'Floor Grip/Slip Risk Index', 'Court Occupancy Live Counter', 'Multi-Court Queue Balancer', 'Auto Shuttle Tube Inventory',
+    'Smart Net Tension Gauge', 'Court Echo & Acoustic Clarity', 'Ambient Humidity Shuttle Index', 'Virtual Hawk-Eye Replay',
+  ],
+  28: [
+    'Real-Time Momentum Predictor', 'Timeout Timing Optimizer', 'Interval 60s Tactical Script', 'Opponent Pattern Breaker',
+    'Clutch Serve Selector', 'Doubles Switch-Trigger AI', 'Energy Pacing Advisor', 'Set-Point Pressure Playbook',
+    'Comeback Blueprint Generator', 'Fatigue-Aware Rally Capper', 'Left-vs-Right Counter-Strat', 'Mixed Doubles Front Shield',
+    'Flick-Serve Surprise Meter', 'Drop-vs-Clear Ratio Optimizer', 'Kill-Shot Readiness Score', 'Streak-Protection Mode',
+    'Matchup Elo Simulator', 'Tournament Path Optimizer', 'AI Umpire Dispute Advisor', 'Post-Match Video-to-Tactic Sync',
+  ],
+  29: [
+    'Smart Shuttlecock Speed Chip', 'Smart Grip Pressure Sensor', 'Smart Insole Foot-Pressure Map', 'Wrist IMU Swing Counter',
+    'Smart Net-Cord Vibration Sensor', 'Smart Watch Score Glance', 'HUD Smart-Glasses Rally Feed', 'Bone-Conduction Audio Coach',
+    'BLE Heart-Rate Zone Alerts', 'Sweat-Rate Electrolyte Estimator', 'String Tension Acoustic Tuner', 'Smart Bag RFID Gear Check',
+    'Court LED Score Strip Sync', 'Smart Water Bottle Hydration', 'Automated Shuttle Dispenser', 'Wearable Fall/Ankle-Roll Alert',
+    'Smart Towel-Break Timer', 'E-Ink Court-Side Scoreboard', 'NFC Racket Tap-to-Load', 'Solar Low-Power Beacon',
+  ],
+  30: [
+    'Rotator Cuff Fatigue Index', 'Achilles Tendon Load Meter', 'Patellar Knee Stress Tracker', 'Wrist Tendinitis Early Guard',
+    'HRV Readiness Morning Check', 'Cold-Plunge vs Heat Guide', 'Sleep-Debt Match Impact', 'Travel Jet-Lag Court Planner',
+    'Electrolyte Mix Calculator', 'Pre-Match Dynamic Mobility', 'Post-Match 5-Min Decompression', 'Tournament Multi-Match Recovery',
+    'Hydration Sweat-Loss Calculator', 'Caffeine Timing Optimizer', 'Carb-Load Match-Day Planner', 'Active-Rest Footwork Day',
+    'Injury Return-to-Court Protocol', 'Grip Callus & Blister Log', 'Breathwork Box-Timer', 'Longevity Joint Health Score',
+  ],
+  31: [
+    'AR Virtual Opponent Shadow', 'AR Target Hoops on Court', 'AR Serve Height Line', 'AR Split-Step Floor Pulse',
+    'VR 360 Match Replay Viewer', 'VR Crowd & Pressure Simulator', 'AR Footwork Path Projection', 'AR Doubles Rotation Arrows',
+    'Mixed-Reality Wall Rally', 'Holographic Stroke Ghost', 'AR Shuttle Drop-Zone Predictor', 'VR Umpire Chair Training',
+    'Spatial Audio Cue Trainer', 'AR Racket Face Angle Guide', 'VR Multi-Shuttle Machine Sim', 'AR Coach Laser Pointer',
+    '3D Court Flythrough Recap', 'AR Warm-Up Cones', 'VR Eye-Tracking Focus Drill', 'Spatial Reflex Matrix',
+  ],
+  32: [
+    '3D Match Story Reels', 'AI Highlight Auto-Captioner', 'Dynamic Rivalry Poster', 'Live Watch-Party Rooms',
+    'Voice-Note Match Banter', 'Club Trophy Showcase 3D', 'Verified Coach Endorsements', 'Player Draft Auction Mode',
+    'Fantasy Badminton League', 'Community Bounty Challenges', 'Neighborhood Court Check-In', 'Carpool & Ride-Share',
+    'Lost & Found Gear Board', 'Shuttle-Cost Split Calculator', 'Club Hall-of-Fame Museum', 'Tamper-Proof Milestone Badges',
+    'Creator Overlay Marketplace', 'Co-Op Team Streak Goals', 'Local Sparring Partner Matcher', 'Spectator Prediction Jackpot',
+  ],
+  33: [
+    'AI Fair-Play Anomaly Scanner', 'Auto Court-Conflict Resolver', 'Dynamic Walkover Rescheduler', 'Live Umpire Tablet Sync',
+    'Line-Judge Signal Pad', 'Broadcast Lower-Third Auto-Switch', 'Multi-Tier Division Playoffs', 'Relegation Playoff Bracket',
+    'Seeded Group-of-Death Balancer', 'Spectator QR Live Program', 'Instant Prize-Pool Splitter', 'Sponsor Logo Watermark Engine',
+    'Press-Release Match Recap AI', 'Player Check-In Geofence', 'Warm-Up Court Timer', 'Shuttle Allocation Per Match',
+    'Medical Timeout Tracker', 'Yellow/Red/Black Card Log', 'Official BWF Score-Sheet PDF', 'Tournament Economic Report',
+  ],
+  34: [
+    'Talent Potential Index', 'Stroke Consistency Percentile', 'Youth Growth-Spurt Load Guard', 'Academy Cohort Leaderboard',
+    'Video Annotation Voice-Over', 'Side-by-Side Frame Sync', 'Drill Compliance Heatmap', 'Parent Weekly Progress Digest',
+    'Scholarship & Trial Portfolio', 'Multi-Batch Attendance Heat', 'Coach Feedback Rubric', 'Tactical Whiteboard Replay',
+    'Sparring Matchmaker by Weakness', 'Exam & Certification Vault', 'Drill Video-to-Checklist', 'Match-to-Drill Auto-Assigner',
+    'Academy Fee Auto-Reminders', 'Equipment Loan & Return Log', 'Seasonal Tryout Scorer', 'Coach-to-Coach Handoff Notes',
+  ],
+  35: [
+    'One-Thumb Reachability Mode', 'High-Contrast Sunlit Theme', 'Voice-First Low-Vision Score', 'Haptic Morse Score Readout',
+    'Para-Wheelchair Court Zones', 'Standing-Para Half-Court Rules', 'Left-Handed UI Mirroring', 'Dyslexia-Friendly Font Toggle',
+    'Reduced-Motion Calm Scoring', 'Hearing-Impaired Visual Flash', 'Senior Gentle Pace Mode', 'Kid-Friendly Sticker Rewards',
+    'Simple 2-Button Minimalist Mode', 'Multi-Script Name Transliteration', 'Audio-Only Umpire Calls', 'Screen-Magnifier Friendly Score',
+    'Switch-Access Hardware Support', 'Colorblind Pattern Indicators', 'Calm-Focus Sensory Mode', 'Emergency SOS Court Alert',
+  ],
+  36: [
+    'Zero-Latency Optimistic Score', 'IndexedDB Compaction Engine', 'Peer-to-Peer WebRTC Sync', 'QR-Code Offline Transfer',
+    'Local LAN Scoreboard Server', 'Conflict-Free CRDT Merge', 'Sub-10ms State Snapshots', 'Background Sync Backoff',
+    'Low-Battery 30fps Capper', 'Data-Saver Asset Stripper', 'Instant Cold-Start Preloader', 'Offline Venue Map Cache',
+    'Corrupt-DB Self-Heal', 'Encrypted .rpbak Vault Export', 'Cross-Tab BroadcastChannel Sync', 'Delta-Only Telemetry Upload',
+    'Memory Leak Watchdog', 'Frame-Drop Telemetry Probe', 'Offline Queue Inspector', 'Graceful Degradation Banner',
+  ],
+  37: [
+    'Zero-Knowledge Result Proof', 'Tamper-Evident Hash Chain', 'Opponent Dual-PIN Signoff', 'Anti-Sandbagging Elo Guard',
+    'Smurf-Account Pattern Alert', 'Ephemeral Match Chat Delete', 'Blurred-Face Video Privacy', 'Granular Field-Level Sharing',
+    'Device Session Kill-Switch', 'Passkey WebAuthn Login', 'Biometric Sensitive-Action Gate', 'Audit-Trail Diff Viewer',
+    'GDPR/DPDP One-Tap Data Wipe', 'Safe-Minor Chat Shield', 'Profanity & Toxicity AI Guard', 'Verified Venue QR Anti-Spoof',
+    'Encrypted Coach-Player Notes', 'Local-Only Private Season', 'Recovery Key QR Backup', 'Security Posture Score',
+  ],
+  38: [
+    'Automated Court Light Relay', 'AC & Ventilation Humidity Link', 'Peak-Hour Dynamic Pricing', 'Idle-Court Flash Deal Alerts',
+    'Shuttle Vending Machine Sync', 'Locker QR Unlock Integration', 'Maintenance Ticket Tracker', 'Floor Resurfacing Countdown',
+    'Roof-Leak & Wet-Spot Alert', 'Membership Churn Predictor', 'Coach Commission Splitter', 'Multi-Branch Revenue Rollup',
+    'Walk-In Kiosk Mode', 'No-Show Penalty Automation', 'Group Pass Credit Wallet', 'Venue Carbon & Energy Tracker',
+    'Acoustic Crowd-Noise Meter', 'Emergency First-Aid Locator', 'Parking Slot Availability Tag', 'Venue Feedback Sentiment AI',
+  ],
+  39: [
+    'Pickleball Kitchen-Rule Engine', 'Padel Glass-Wall Rally Tag', 'Squash Let/Stroke Umpire', 'Table Tennis 11-Pt Serve-2',
+    'Beach Badminton Wind-Cap', 'Crossminton Preset', 'Unified Racket-Sports Elo', 'Cross-Sport Reflex Transfer',
+    'Multi-Sport Court Converter', 'Hybrid Decider Tie-Breaker', 'Equipment-to-Sport Auto-Switch', 'Multi-Sport Club Calendar',
+    'Cross-Sport Fitness Equivalency', 'Shared Friend Leaderboard', 'Universal Scoreboard Cast Skin', 'Multi-Sport Tournament Hub',
+    'Unified Trophy Cabinet', 'Cross-Sport Injury Load Sum', 'Dual-Sport Athlete Card', 'Universal CSV/JSON Schema',
+  ],
+  40: [
+    'Autonomous Match-Maker Agent', 'Weekly Digest Podcast Gen', 'Natural-Language Stats Query', 'Custom Webhook Event Stream',
+    'Zapier/n8n Match Trigger', 'OBS Studio WebSocket Bridge', 'Twitch/YouTube Chat Score Bot', 'Public Read-Only GraphQL Key',
+    'Community Plugin Sandbox', 'Theme & Soundpack Creator', 'Custom Gesture Shortcut Map', 'Hardware Macro Pad Mapper',
+    'Automated Drive/S3 Backup', 'AI Rulebook Referee Q&A', 'Predictive Season Champion Sim', 'Club Growth Forecasting AI',
+    'Open-Data Research Anonymizer', 'Beta Feature Canary Ring', 'Telemetry Opt-In Console', 'RallyPoint Ecosystem SDK',
+  ],
 };
 
-const EXPERIMENTAL_PHASES = new Set([7, 8, 25]);
+const EXPERIMENTAL_PHASES = new Set([7, 8, 25, 26, 29, 31]);
 
 export const FEATURE_CATALOG: FeatureMeta[] = [
   ...RAW_FEATURES.map(([id, name, phase, description, experimental]) => ({

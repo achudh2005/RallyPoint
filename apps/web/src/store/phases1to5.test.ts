@@ -10,8 +10,8 @@ describe('Phases 1-5: Feature Catalog, Voice, Templates, Special Modes & Flags',
     useFeatureFlagsStore.getState().resetAllFlags();
   });
 
-  it('contains all 500 features in catalog and supports toggling flags', () => {
-    expect(FEATURE_CATALOG.length).toBe(500);
+  it('contains all 800 features in catalog and supports toggling flags', () => {
+    expect(FEATURE_CATALOG.length).toBe(800);
     expect(useFeatureFlagsStore.getState().isFeatureEnabled(5)).toBe(true);
     useFeatureFlagsStore.getState().setFeatureEnabled(5, false);
     expect(useFeatureFlagsStore.getState().isFeatureEnabled(5)).toBe(false);

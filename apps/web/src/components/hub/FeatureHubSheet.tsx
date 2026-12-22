@@ -15,7 +15,10 @@ import { NotificationsCenterSheet } from './NotificationsCenterSheet.js';
 import { SystemSyncSecuritySheet } from './SystemSyncSecuritySheet.js';
 import { AdminCoachSheet } from './AdminCoachSheet.js';
 import { FuturisticLabSheet } from './FuturisticLabSheet.js';
-import { Sparkles, Camera, Cpu, Dumbbell, Heart, Search, Sliders, Trophy, Award, Tv, BookOpen, Bell, Shield, Users, Box } from 'lucide-react';
+import { FuturePerformanceLabSheet } from './FuturePerformanceLabSheet.js';
+import { FutureArenaAcademySheet } from './FutureArenaAcademySheet.js';
+import { FutureEcosystemSheet } from './FutureEcosystemSheet.js';
+import { Sparkles, Camera, Cpu, Dumbbell, Heart, Search, Sliders, Trophy, Award, Tv, BookOpen, Bell, Shield, Users, Box, Activity, Compass } from 'lucide-react';
 
 export interface FeatureHubSheetProps {
   isOpen: boolean;
@@ -26,7 +29,7 @@ export const FeatureHubSheet: React.FC<FeatureHubSheetProps> = ({ isOpen, onClos
   const [searchQuery, setSearchQuery] = useState('');
   const [showFlags, setShowFlags] = useState(false);
   const [activeSubSheet, setActiveSubSheet] = useState<
-    null | 'ai' | 'vision' | 'sensors' | 'training' | 'health' | 'community' | 'social' | 'broadcast' | 'gear' | 'notifications' | 'security' | 'admin' | 'futuristic'
+    null | 'ai' | 'vision' | 'sensors' | 'training' | 'health' | 'community' | 'social' | 'broadcast' | 'gear' | 'notifications' | 'security' | 'admin' | 'futuristic' | 'futurePerf' | 'futureArena' | 'futureEco'
   >(null);
   const { isFeatureEnabled, toggleFeature, beginnerMode, setBeginnerMode } = useFeatureFlagsStore();
 
@@ -184,6 +187,31 @@ export const FeatureHubSheet: React.FC<FeatureHubSheetProps> = ({ isOpen, onClos
                   />
                 </GroupedSection>
 
+                <GroupedSection header="Next-Gen Futuristic Suite (Features 501–800)">
+                  <GroupedRow
+                    title="Future Performance Labs (501–600)"
+                    subtitle="Neural biomechanics, spatial court, AI director, HRV"
+                    leading={<Activity className="w-5 h-5 text-emerald-500" />}
+                    trailing={<Badge variant="accent" size="sm">New</Badge>}
+                    showChevron
+                    onClick={() => setActiveSubSheet('futurePerf')}
+                  />
+                  <GroupedRow
+                    title="AR/VR, Pro Tourney & Access (601–700)"
+                    subtitle="Metaverse, BWF cards, talent scout, sunlit/lefty UI"
+                    leading={<Compass className="w-5 h-5 text-indigo-500" />}
+                    showChevron
+                    onClick={() => setActiveSubSheet('futureArena')}
+                  />
+                  <GroupedRow
+                    title="Edge, Venue, Multi-Sport & SDK (701–800)"
+                    subtitle="Hash chain, dynamic pricing, pickleball/squash, OBS"
+                    leading={<Cpu className="w-5 h-5 text-cyan-500" />}
+                    showChevron
+                    onClick={() => setActiveSubSheet('futureEco')}
+                  />
+                </GroupedSection>
+
                 <GroupedSection header="Feature Flags & Beginner Mode (437)">
                   <GroupedRow
                     title="Beginner Simple Mode"
@@ -243,6 +271,9 @@ export const FeatureHubSheet: React.FC<FeatureHubSheetProps> = ({ isOpen, onClos
       <SystemSyncSecuritySheet isOpen={activeSubSheet === 'security'} onClose={() => setActiveSubSheet(null)} />
       <AdminCoachSheet isOpen={activeSubSheet === 'admin'} onClose={() => setActiveSubSheet(null)} />
       <FuturisticLabSheet isOpen={activeSubSheet === 'futuristic'} onClose={() => setActiveSubSheet(null)} />
+      <FuturePerformanceLabSheet isOpen={activeSubSheet === 'futurePerf'} onClose={() => setActiveSubSheet(null)} />
+      <FutureArenaAcademySheet isOpen={activeSubSheet === 'futureArena'} onClose={() => setActiveSubSheet(null)} />
+      <FutureEcosystemSheet isOpen={activeSubSheet === 'futureEco'} onClose={() => setActiveSubSheet(null)} />
     </>
   );
 };
