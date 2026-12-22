@@ -43,6 +43,7 @@ export interface AlertsSettingsState {
   celebrationHaptics: boolean;
   scoreboardTheme: ScoreboardTheme;
   lockScreenScoreEnabled: boolean;
+  gamePointCueEnabled: boolean;
   lastShutoutConfig: ShutoutConfig;
   language: 'en' | 'ml';
   pointThresholds: number[];
@@ -63,6 +64,7 @@ export interface AlertsSettingsState {
   setCelebrationHaptics: (val: boolean) => void;
   setScoreboardTheme: (theme: ScoreboardTheme) => void;
   setLockScreenScoreEnabled: (val: boolean) => void;
+  setGamePointCueEnabled: (val: boolean) => void;
   setLastShutoutConfig: (cfg: ShutoutConfig) => void;
   setLanguage: (lang: 'en' | 'ml') => void;
   toStreakConfig: () => StreakAlertsConfig;
@@ -84,6 +86,7 @@ export const useAlertsSettingsStore = create<AlertsSettingsState>()(
       celebrationHaptics: true,
       scoreboardTheme: 'bwf',
       lockScreenScoreEnabled: true,
+      gamePointCueEnabled: true,
       lastShutoutConfig: {
         enabled: false,
         target: 7,
@@ -108,6 +111,7 @@ export const useAlertsSettingsStore = create<AlertsSettingsState>()(
       setCelebrationHaptics: (val) => set({ celebrationHaptics: val }),
       setScoreboardTheme: (theme) => set({ scoreboardTheme: theme }),
       setLockScreenScoreEnabled: (val) => set({ lockScreenScoreEnabled: val }),
+      setGamePointCueEnabled: (val) => set({ gamePointCueEnabled: val }),
       setLastShutoutConfig: (cfg) => set({ lastShutoutConfig: cfg }),
       setLanguage: (lang) => set({ language: lang }),
 

@@ -110,6 +110,8 @@ export const AppleScoringScreen: React.FC = () => {
   const [showChallengeSheet, setShowChallengeSheet] = useState(false);
   const isFeatureEnabled = useFeatureFlagsStore((s) => s.isFeatureEnabled);
   const lockScreenScoreEnabled = useAlertsSettingsStore((s) => s.lockScreenScoreEnabled);
+  const gamePointCueEnabled = useAlertsSettingsStore((s) => s.gamePointCueEnabled);
+  const lastCueKeyRef = useRef<string | null>(null);
 
   const tagTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const undoToastTimeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -213,6 +215,37 @@ export const AppleScoringScreen: React.FC = () => {
       }
     );
   }, [voiceActive, match?.config.id]);
+
+  // Game Point / Match Point Spoken & Haptic Cue (Feature 8/10)
+  useEffect(() => {
+    if (!match || match.status !== 'IN_PROGRESS' || !gamePointCueEnabled) return;
+    const fmt = scoringRulesState?.formatConfig;
+    const target = fmt?.targetPoints || match.config.pointsToWinGame || 21;
+    const winBy = fmt?.winBy || 2;
+    const cap = fmt?.cap || 30;
+    const sA = match.currentScoreA;
+    const sB = match.currentScoreB;
+    const aGamePt = (sA >= target - 1 && (sA - sB >= winBy - 1 || sA === cap - 1));
+    const bGamePt = (sB >= target - 1 && (sB - sA >= winBy - 1 || sB === cap - 1));
+    if (!aGamePt && !bGamePt) return;
+
+    const gamesNeeded = Math.ceil((match.config.bestOf || 3) / 2);
+    const isMatchPt =
+      (aGamePt && match.gamesWonA + 1 >= gamesNeeded) ||
+      (bGamePt && match.gamesWonB + 1 >= gamesNeeded);
+    const cueKey = `${match.currentGameNumber}-${sA}-${sB}`;
+    if (lastCueKeyRef.current === cueKey) return;
+    lastCueKeyRef.current = cueKey;
+
+    nativeHaptics.sideChange();
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      try {
+        window.speechSynthesis.speak(new SpeechSynthesisUtterance(isMatchPt ? 'Match Point' : 'Game Point'));
+      } catch {
+        // ignore in unsupported test env
+      }
+    }
+  }, [match?.currentScoreA, match?.currentScoreB, match?.currentGameNumber, match?.status, gamePointCueEnabled]);
 
   // Detect serve change in Service Point scoring
   useEffect(() => {
