@@ -7,7 +7,9 @@ import { VisionLabSheet } from './VisionLabSheet.js';
 import { SensorsLabSheet } from './SensorsLabSheet.js';
 import { TrainingAcademySheet } from './TrainingAcademySheet.js';
 import { HealthRecoverySheet } from './HealthRecoverySheet.js';
-import { Sparkles, Camera, Cpu, Dumbbell, Heart, Search, Sliders } from 'lucide-react';
+import { CommunityHubSheet } from './CommunityHubSheet.js';
+import { SocialRewardsSheet } from './SocialRewardsSheet.js';
+import { Sparkles, Camera, Cpu, Dumbbell, Heart, Search, Sliders, Trophy, Award } from 'lucide-react';
 
 export interface FeatureHubSheetProps {
   isOpen: boolean;
@@ -18,7 +20,7 @@ export const FeatureHubSheet: React.FC<FeatureHubSheetProps> = ({ isOpen, onClos
   const [searchQuery, setSearchQuery] = useState('');
   const [showFlags, setShowFlags] = useState(false);
   const [activeSubSheet, setActiveSubSheet] = useState<
-    null | 'ai' | 'vision' | 'sensors' | 'training' | 'health'
+    null | 'ai' | 'vision' | 'sensors' | 'training' | 'health' | 'community' | 'social'
   >(null);
   const { isFeatureEnabled, toggleFeature, beginnerMode, setBeginnerMode } = useFeatureFlagsStore();
 
@@ -110,6 +112,23 @@ export const FeatureHubSheet: React.FC<FeatureHubSheetProps> = ({ isOpen, onClos
                   />
                 </GroupedSection>
 
+                <GroupedSection header="Community, Booking & Rewards (Phases 11–15)">
+                  <GroupedRow
+                    title="Tournaments, Clubs & Courts"
+                    subtitle="Swiss/Knockout brackets, club chat, UPI booking"
+                    leading={<Trophy className="w-5 h-5 text-amber-500" />}
+                    showChevron
+                    onClick={() => setActiveSubSheet('community')}
+                  />
+                  <GroupedRow
+                    title="Social, Quests & Trophy Cabinet"
+                    subtitle="Friends, activity feed, XP levels, daily quests"
+                    leading={<Award className="w-5 h-5 text-indigo-500" />}
+                    showChevron
+                    onClick={() => setActiveSubSheet('social')}
+                  />
+                </GroupedSection>
+
                 <GroupedSection header="Feature Flags & Beginner Mode (437)">
                   <GroupedRow
                     title="Beginner Simple Mode"
@@ -161,6 +180,8 @@ export const FeatureHubSheet: React.FC<FeatureHubSheetProps> = ({ isOpen, onClos
       <SensorsLabSheet isOpen={activeSubSheet === 'sensors'} onClose={() => setActiveSubSheet(null)} />
       <TrainingAcademySheet isOpen={activeSubSheet === 'training'} onClose={() => setActiveSubSheet(null)} />
       <HealthRecoverySheet isOpen={activeSubSheet === 'health'} onClose={() => setActiveSubSheet(null)} />
+      <CommunityHubSheet isOpen={activeSubSheet === 'community'} onClose={() => setActiveSubSheet(null)} />
+      <SocialRewardsSheet isOpen={activeSubSheet === 'social'} onClose={() => setActiveSubSheet(null)} />
     </>
   );
 };

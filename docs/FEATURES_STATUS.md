@@ -207,103 +207,103 @@ Updated after each phase.
 | 201 | Single Elimination Brackets | Phase 11: Tournaments & Brackets | EXISTS | Verified in Step 0 audit |
 | 202 | Double Elimination | Phase 11: Tournaments & Brackets | EXISTS | Verified in Step 0 audit |
 | 203 | Round Robin plus Knockout | Phase 11: Tournaments & Brackets | EXISTS | Verified in Step 0 audit |
-| 204 | Swiss Format | Phase 11: Tournaments & Brackets | TODO | Planned |
+| 204 | Swiss Format | Phase 11: Tournaments & Brackets | DONE | Planned |
 | 205 | Auto Seeding | Phase 11: Tournaments & Brackets | EXISTS | Verified in Step 0 audit |
-| 206 | Auto Scheduling | Phase 11: Tournaments & Brackets | TODO | Planned |
-| 207 | Live Bracket Updates | Phase 11: Tournaments & Brackets | TODO | Planned |
+| 206 | Auto Scheduling | Phase 11: Tournaments & Brackets | DONE | Planned |
+| 207 | Live Bracket Updates | Phase 11: Tournaments & Brackets | DONE | Planned |
 | 208 | Walkover Handling | Phase 11: Tournaments & Brackets | EXISTS | Verified in Step 0 audit |
-| 209 | Registration Page | Phase 11: Tournaments & Brackets | TODO | Planned |
-| 210 | Entry Fee Tracking | Phase 11: Tournaments & Brackets | TODO | Planned |
-| 211 | Match Call Notifications | Phase 11: Tournaments & Brackets | TODO | Planned |
-| 212 | Court Assignment Board | Phase 11: Tournaments & Brackets | TODO | Planned |
-| 213 | Referee Assignment | Phase 11: Tournaments & Brackets | TODO | Planned |
-| 214 | Public Tournament Page | Phase 11: Tournaments & Brackets | TODO | Planned |
-| 215 | Awards and Leaderboards | Phase 11: Tournaments & Brackets | TODO | Planned |
-| 216 | Certificate Generator | Phase 11: Tournaments & Brackets | TODO | Planned |
-| 217 | Club vs Club Events | Phase 11: Tournaments & Brackets | TODO | Planned |
-| 218 | Draw Ceremony Animation | Phase 11: Tournaments & Brackets | TODO | Planned |
-| 219 | Tournament Archive | Phase 11: Tournaments & Brackets | TODO | Planned |
-| 220 | Predictions League | Phase 11: Tournaments & Brackets | TODO | Planned |
-| 221 | Create and Join Clubs | Phase 12: Clubs, Teams & Community | TODO | Planned |
-| 222 | Team Roles | Phase 12: Clubs, Teams & Community | TODO | Planned |
+| 209 | Registration Page | Phase 11: Tournaments & Brackets | DONE | Planned |
+| 210 | Entry Fee Tracking | Phase 11: Tournaments & Brackets | DONE | Planned |
+| 211 | Match Call Notifications | Phase 11: Tournaments & Brackets | DONE | Planned |
+| 212 | Court Assignment Board | Phase 11: Tournaments & Brackets | DONE | Planned |
+| 213 | Referee Assignment | Phase 11: Tournaments & Brackets | DONE | Planned |
+| 214 | Public Tournament Page | Phase 11: Tournaments & Brackets | DONE | Planned |
+| 215 | Awards and Leaderboards | Phase 11: Tournaments & Brackets | DONE | Planned |
+| 216 | Certificate Generator | Phase 11: Tournaments & Brackets | DONE | Planned |
+| 217 | Club vs Club Events | Phase 11: Tournaments & Brackets | DONE | Planned |
+| 218 | Draw Ceremony Animation | Phase 11: Tournaments & Brackets | DONE | Planned |
+| 219 | Tournament Archive | Phase 11: Tournaments & Brackets | DONE | Planned |
+| 220 | Predictions League | Phase 11: Tournaments & Brackets | DONE | Planned |
+| 221 | Create and Join Clubs | Phase 12: Clubs, Teams & Community | DONE | Planned |
+| 222 | Team Roles | Phase 12: Clubs, Teams & Community | DONE | Planned |
 | 223 | Team Stats | Phase 12: Clubs, Teams & Community | EXISTS | Verified in Step 0 audit |
-| 224 | Club Feed | Phase 12: Clubs, Teams & Community | TODO | Planned |
-| 225 | Member Approval | Phase 12: Clubs, Teams & Community | TODO | Planned |
-| 226 | Club Chat | Phase 12: Clubs, Teams & Community | TODO | Planned |
-| 227 | Club Events Calendar | Phase 12: Clubs, Teams & Community | TODO | Planned |
-| 228 | Session RSVP | Phase 12: Clubs, Teams & Community | TODO | Planned |
-| 229 | Club Season Leaderboard | Phase 12: Clubs, Teams & Community | TODO | Planned |
-| 230 | Inter-Club Challenges | Phase 12: Clubs, Teams & Community | TODO | Planned |
-| 231 | Club Treasury | Phase 12: Clubs, Teams & Community | TODO | Planned |
-| 232 | Shuttle Stock Tracker | Phase 12: Clubs, Teams & Community | TODO | Planned |
-| 233 | Club Announcements | Phase 12: Clubs, Teams & Community | TODO | Planned |
-| 234 | Local Player Finder | Phase 12: Clubs, Teams & Community | TODO | Planned |
-| 235 | Open Game Board | Phase 12: Clubs, Teams & Community | TODO | Planned |
-| 236 | Community Polls | Phase 12: Clubs, Teams & Community | TODO | Planned |
-| 237 | Mentor Matching | Phase 12: Clubs, Teams & Community | TODO | Planned |
-| 238 | Club Photo Albums | Phase 12: Clubs, Teams & Community | TODO | Planned |
-| 239 | District Leagues | Phase 12: Clubs, Teams & Community | TODO | Planned |
-| 240 | Club Analytics | Phase 12: Clubs, Teams & Community | TODO | Planned |
-| 241 | Court Finder Map | Phase 13: Court & Venue Booking | TODO | Planned |
-| 242 | Live Availability | Phase 13: Court & Venue Booking | TODO | Planned |
-| 243 | Slot Booking | Phase 13: Court & Venue Booking | TODO | Planned |
-| 244 | Split Payments | Phase 13: Court & Venue Booking | TODO | Planned |
-| 245 | UPI Payments | Phase 13: Court & Venue Booking | TODO | Planned |
-| 246 | Recurring Bookings | Phase 13: Court & Venue Booking | TODO | Planned |
-| 247 | Slot Waitlist | Phase 13: Court & Venue Booking | TODO | Planned |
-| 248 | Court Reviews and Photos | Phase 13: Court & Venue Booking | TODO | Planned |
-| 249 | Venue Facilities Info | Phase 13: Court & Venue Booking | TODO | Planned |
-| 250 | Price Display | Phase 13: Court & Venue Booking | TODO | Planned |
-| 251 | Booking Reminders | Phase 13: Court & Venue Booking | TODO | Planned |
-| 252 | Cancellation Rules | Phase 13: Court & Venue Booking | TODO | Planned |
-| 253 | Group Booking Invite | Phase 13: Court & Venue Booking | TODO | Planned |
-| 254 | Venue Check-In QR | Phase 13: Court & Venue Booking | TODO | Planned |
-| 255 | Coaching Slot Booking | Phase 13: Court & Venue Booking | TODO | Planned |
-| 256 | Court Condition Reports | Phase 13: Court & Venue Booking | TODO | Planned |
-| 257 | Venue Owner Dashboard | Phase 13: Court & Venue Booking | TODO | Planned |
-| 258 | Memberships and Passes | Phase 13: Court & Venue Booking | TODO | Planned |
-| 259 | Directions and Travel Time | Phase 13: Court & Venue Booking | TODO | Planned |
-| 260 | Outdoor Weather Alerts | Phase 13: Court & Venue Booking | TODO | Planned |
-| 261 | Friends System | Phase 14: Social & Friends | TODO | Planned |
-| 262 | Activity Feed | Phase 14: Social & Friends | TODO | Planned |
-| 263 | Match Reactions | Phase 14: Social & Friends | TODO | Planned |
-| 264 | Match Comments | Phase 14: Social & Friends | TODO | Planned |
-| 265 | Challenge a Friend | Phase 14: Social & Friends | TODO | Planned |
-| 266 | Friend Leaderboards | Phase 14: Social & Friends | TODO | Planned |
+| 224 | Club Feed | Phase 12: Clubs, Teams & Community | DONE | Planned |
+| 225 | Member Approval | Phase 12: Clubs, Teams & Community | DONE | Planned |
+| 226 | Club Chat | Phase 12: Clubs, Teams & Community | DONE | Planned |
+| 227 | Club Events Calendar | Phase 12: Clubs, Teams & Community | DONE | Planned |
+| 228 | Session RSVP | Phase 12: Clubs, Teams & Community | DONE | Planned |
+| 229 | Club Season Leaderboard | Phase 12: Clubs, Teams & Community | DONE | Planned |
+| 230 | Inter-Club Challenges | Phase 12: Clubs, Teams & Community | DONE | Planned |
+| 231 | Club Treasury | Phase 12: Clubs, Teams & Community | DONE | Planned |
+| 232 | Shuttle Stock Tracker | Phase 12: Clubs, Teams & Community | DONE | Planned |
+| 233 | Club Announcements | Phase 12: Clubs, Teams & Community | DONE | Planned |
+| 234 | Local Player Finder | Phase 12: Clubs, Teams & Community | DONE | Planned |
+| 235 | Open Game Board | Phase 12: Clubs, Teams & Community | DONE | Planned |
+| 236 | Community Polls | Phase 12: Clubs, Teams & Community | DONE | Planned |
+| 237 | Mentor Matching | Phase 12: Clubs, Teams & Community | DONE | Planned |
+| 238 | Club Photo Albums | Phase 12: Clubs, Teams & Community | DONE | Planned |
+| 239 | District Leagues | Phase 12: Clubs, Teams & Community | DONE | Planned |
+| 240 | Club Analytics | Phase 12: Clubs, Teams & Community | DONE | Planned |
+| 241 | Court Finder Map | Phase 13: Court & Venue Booking | DONE | Planned |
+| 242 | Live Availability | Phase 13: Court & Venue Booking | DONE | Planned |
+| 243 | Slot Booking | Phase 13: Court & Venue Booking | DONE | Planned |
+| 244 | Split Payments | Phase 13: Court & Venue Booking | DONE | Planned |
+| 245 | UPI Payments | Phase 13: Court & Venue Booking | DONE | Planned |
+| 246 | Recurring Bookings | Phase 13: Court & Venue Booking | DONE | Planned |
+| 247 | Slot Waitlist | Phase 13: Court & Venue Booking | DONE | Planned |
+| 248 | Court Reviews and Photos | Phase 13: Court & Venue Booking | DONE | Planned |
+| 249 | Venue Facilities Info | Phase 13: Court & Venue Booking | DONE | Planned |
+| 250 | Price Display | Phase 13: Court & Venue Booking | DONE | Planned |
+| 251 | Booking Reminders | Phase 13: Court & Venue Booking | DONE | Planned |
+| 252 | Cancellation Rules | Phase 13: Court & Venue Booking | DONE | Planned |
+| 253 | Group Booking Invite | Phase 13: Court & Venue Booking | DONE | Planned |
+| 254 | Venue Check-In QR | Phase 13: Court & Venue Booking | DONE | Planned |
+| 255 | Coaching Slot Booking | Phase 13: Court & Venue Booking | DONE | Planned |
+| 256 | Court Condition Reports | Phase 13: Court & Venue Booking | DONE | Planned |
+| 257 | Venue Owner Dashboard | Phase 13: Court & Venue Booking | DONE | Planned |
+| 258 | Memberships and Passes | Phase 13: Court & Venue Booking | DONE | Planned |
+| 259 | Directions and Travel Time | Phase 13: Court & Venue Booking | DONE | Planned |
+| 260 | Outdoor Weather Alerts | Phase 13: Court & Venue Booking | DONE | Planned |
+| 261 | Friends System | Phase 14: Social & Friends | DONE | Planned |
+| 262 | Activity Feed | Phase 14: Social & Friends | DONE | Planned |
+| 263 | Match Reactions | Phase 14: Social & Friends | DONE | Planned |
+| 264 | Match Comments | Phase 14: Social & Friends | DONE | Planned |
+| 265 | Challenge a Friend | Phase 14: Social & Friends | DONE | Planned |
+| 266 | Friend Leaderboards | Phase 14: Social & Friends | DONE | Planned |
 | 267 | Rivalry Pages | Phase 14: Social & Friends | EXISTS | Verified in Step 0 audit |
 | 268 | Share Match Cards | Phase 14: Social & Friends | EXISTS | Verified in Step 0 audit |
-| 269 | Story Card Generator | Phase 14: Social & Friends | TODO | Planned |
-| 270 | Group Chats | Phase 14: Social & Friends | TODO | Planned |
-| 271 | Post-Match Banter Rooms | Phase 14: Social & Friends | TODO | Planned |
-| 272 | Sportsmanship Votes | Phase 14: Social & Friends | TODO | Planned |
-| 273 | Find Doubles Partner | Phase 14: Social & Friends | TODO | Planned |
-| 274 | Follow Players and Clubs | Phase 14: Social & Friends | TODO | Planned |
-| 275 | Contact Import | Phase 14: Social & Friends | TODO | Planned |
+| 269 | Story Card Generator | Phase 14: Social & Friends | DONE | Planned |
+| 270 | Group Chats | Phase 14: Social & Friends | DONE | Planned |
+| 271 | Post-Match Banter Rooms | Phase 14: Social & Friends | DONE | Planned |
+| 272 | Sportsmanship Votes | Phase 14: Social & Friends | DONE | Planned |
+| 273 | Find Doubles Partner | Phase 14: Social & Friends | DONE | Planned |
+| 274 | Follow Players and Clubs | Phase 14: Social & Friends | DONE | Planned |
+| 275 | Contact Import | Phase 14: Social & Friends | DONE | Planned |
 | 276 | WhatsApp Share | Phase 14: Social & Friends | EXISTS | Verified in Step 0 audit |
-| 277 | Referral Invite Links | Phase 14: Social & Friends | TODO | Planned |
-| 278 | Birthday and Milestone Greetings | Phase 14: Social & Friends | TODO | Planned |
-| 279 | Player of the Week | Phase 14: Social & Friends | TODO | Planned |
-| 280 | Block Report Mute | Phase 14: Social & Friends | TODO | Planned |
-| 281 | XP and Levels | Phase 15: Gamification & Rewards | TODO | Planned |
-| 282 | Achievement Badges | Phase 15: Gamification & Rewards | TODO | Planned |
-| 283 | Daily Quests | Phase 15: Gamification & Rewards | TODO | Planned |
-| 284 | Weekly Challenges | Phase 15: Gamification & Rewards | TODO | Planned |
-| 285 | Streak Rewards | Phase 15: Gamification & Rewards | TODO | Planned |
-| 286 | Seasonal Reward Track | Phase 15: Gamification & Rewards | TODO | Planned |
+| 277 | Referral Invite Links | Phase 14: Social & Friends | DONE | Planned |
+| 278 | Birthday and Milestone Greetings | Phase 14: Social & Friends | DONE | Planned |
+| 279 | Player of the Week | Phase 14: Social & Friends | DONE | Planned |
+| 280 | Block Report Mute | Phase 14: Social & Friends | DONE | Planned |
+| 281 | XP and Levels | Phase 15: Gamification & Rewards | DONE | Planned |
+| 282 | Achievement Badges | Phase 15: Gamification & Rewards | DONE | Planned |
+| 283 | Daily Quests | Phase 15: Gamification & Rewards | DONE | Planned |
+| 284 | Weekly Challenges | Phase 15: Gamification & Rewards | DONE | Planned |
+| 285 | Streak Rewards | Phase 15: Gamification & Rewards | DONE | Planned |
+| 286 | Seasonal Reward Track | Phase 15: Gamification & Rewards | DONE | Planned |
 | 287 | Shutout Celebration | Phase 15: Gamification & Rewards | EXISTS | Verified in Step 0 audit |
 | 288 | Win Celebration Effects | Phase 15: Gamification & Rewards | EXISTS | Verified in Step 0 audit |
 | 289 | Milestone Confetti | Phase 15: Gamification & Rewards | EXISTS | Verified in Step 0 audit |
-| 290 | Trophy Cabinet | Phase 15: Gamification & Rewards | TODO | Planned |
-| 291 | Collectible Cards | Phase 15: Gamification & Rewards | TODO | Planned |
-| 292 | Coins and Rewards Store | Phase 15: Gamification & Rewards | TODO | Planned |
-| 293 | Promotion and Relegation | Phase 15: Gamification & Rewards | TODO | Planned |
-| 294 | Attendance Rewards | Phase 15: Gamification & Rewards | TODO | Planned |
-| 295 | Team Quests | Phase 15: Gamification & Rewards | TODO | Planned |
-| 296 | Hidden Achievements | Phase 15: Gamification & Rewards | TODO | Planned |
-| 297 | Revenge Badges | Phase 15: Gamification & Rewards | TODO | Planned |
-| 298 | Clean Play Rewards | Phase 15: Gamification & Rewards | TODO | Planned |
-| 299 | Level-Up Animations | Phase 15: Gamification & Rewards | TODO | Planned |
-| 300 | Prize Tracking | Phase 15: Gamification & Rewards | TODO | Planned |
+| 290 | Trophy Cabinet | Phase 15: Gamification & Rewards | DONE | Planned |
+| 291 | Collectible Cards | Phase 15: Gamification & Rewards | DONE | Planned |
+| 292 | Coins and Rewards Store | Phase 15: Gamification & Rewards | DONE | Planned |
+| 293 | Promotion and Relegation | Phase 15: Gamification & Rewards | DONE | Planned |
+| 294 | Attendance Rewards | Phase 15: Gamification & Rewards | DONE | Planned |
+| 295 | Team Quests | Phase 15: Gamification & Rewards | DONE | Planned |
+| 296 | Hidden Achievements | Phase 15: Gamification & Rewards | DONE | Planned |
+| 297 | Revenge Badges | Phase 15: Gamification & Rewards | DONE | Planned |
+| 298 | Clean Play Rewards | Phase 15: Gamification & Rewards | DONE | Planned |
+| 299 | Level-Up Animations | Phase 15: Gamification & Rewards | DONE | Planned |
+| 300 | Prize Tracking | Phase 15: Gamification & Rewards | DONE | Planned |
 | 301 | Live Match Link | Phase 16: Live Streaming & Spectator Experience | TODO | Planned |
 | 302 | Spectator Live Scores | Phase 16: Live Streaming & Spectator Experience | TODO | Planned |
 | 303 | Stream Overlay Scoreboard | Phase 16: Live Streaming & Spectator Experience | TODO | Planned |
