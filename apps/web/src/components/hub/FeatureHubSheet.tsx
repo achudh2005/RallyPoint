@@ -9,7 +9,10 @@ import { TrainingAcademySheet } from './TrainingAcademySheet.js';
 import { HealthRecoverySheet } from './HealthRecoverySheet.js';
 import { CommunityHubSheet } from './CommunityHubSheet.js';
 import { SocialRewardsSheet } from './SocialRewardsSheet.js';
-import { Sparkles, Camera, Cpu, Dumbbell, Heart, Search, Sliders, Trophy, Award } from 'lucide-react';
+import { BroadcastHighlightsSheet } from './BroadcastHighlightsSheet.js';
+import { GearAcademySheet } from './GearAcademySheet.js';
+import { NotificationsCenterSheet } from './NotificationsCenterSheet.js';
+import { Sparkles, Camera, Cpu, Dumbbell, Heart, Search, Sliders, Trophy, Award, Tv, BookOpen, Bell } from 'lucide-react';
 
 export interface FeatureHubSheetProps {
   isOpen: boolean;
@@ -20,7 +23,7 @@ export const FeatureHubSheet: React.FC<FeatureHubSheetProps> = ({ isOpen, onClos
   const [searchQuery, setSearchQuery] = useState('');
   const [showFlags, setShowFlags] = useState(false);
   const [activeSubSheet, setActiveSubSheet] = useState<
-    null | 'ai' | 'vision' | 'sensors' | 'training' | 'health' | 'community' | 'social'
+    null | 'ai' | 'vision' | 'sensors' | 'training' | 'health' | 'community' | 'social' | 'broadcast' | 'gear' | 'notifications'
   >(null);
   const { isFeatureEnabled, toggleFeature, beginnerMode, setBeginnerMode } = useFeatureFlagsStore();
 
@@ -129,6 +132,30 @@ export const FeatureHubSheet: React.FC<FeatureHubSheetProps> = ({ isOpen, onClos
                   />
                 </GroupedSection>
 
+                <GroupedSection header="Broadcast, Gear, Academy & Alerts (Phases 16–20)">
+                  <GroupedRow
+                    title="Live Broadcast & Highlights"
+                    subtitle="Overlays, live link, AI match report, spectator chat"
+                    leading={<Tv className="w-5 h-5 text-blue-500" />}
+                    showChevron
+                    onClick={() => setActiveSubSheet('broadcast')}
+                  />
+                  <GroupedRow
+                    title="Gear Bag & Learning Academy"
+                    subtitle="Racket tracker, bag checklist, courses & umpire quiz"
+                    leading={<BookOpen className="w-5 h-5 text-emerald-500" />}
+                    showChevron
+                    onClick={() => setActiveSubSheet('gear')}
+                  />
+                  <GroupedRow
+                    title="Notifications, Inbox & Quiet Hours"
+                    subtitle="In-app inbox, quiet hours, .ics calendar sync"
+                    leading={<Bell className="w-5 h-5 text-amber-500" />}
+                    showChevron
+                    onClick={() => setActiveSubSheet('notifications')}
+                  />
+                </GroupedSection>
+
                 <GroupedSection header="Feature Flags & Beginner Mode (437)">
                   <GroupedRow
                     title="Beginner Simple Mode"
@@ -182,6 +209,9 @@ export const FeatureHubSheet: React.FC<FeatureHubSheetProps> = ({ isOpen, onClos
       <HealthRecoverySheet isOpen={activeSubSheet === 'health'} onClose={() => setActiveSubSheet(null)} />
       <CommunityHubSheet isOpen={activeSubSheet === 'community'} onClose={() => setActiveSubSheet(null)} />
       <SocialRewardsSheet isOpen={activeSubSheet === 'social'} onClose={() => setActiveSubSheet(null)} />
+      <BroadcastHighlightsSheet isOpen={activeSubSheet === 'broadcast'} onClose={() => setActiveSubSheet(null)} />
+      <GearAcademySheet isOpen={activeSubSheet === 'gear'} onClose={() => setActiveSubSheet(null)} />
+      <NotificationsCenterSheet isOpen={activeSubSheet === 'notifications'} onClose={() => setActiveSubSheet(null)} />
     </>
   );
 };

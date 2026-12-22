@@ -304,106 +304,106 @@ Updated after each phase.
 | 298 | Clean Play Rewards | Phase 15: Gamification & Rewards | DONE | Planned |
 | 299 | Level-Up Animations | Phase 15: Gamification & Rewards | DONE | Planned |
 | 300 | Prize Tracking | Phase 15: Gamification & Rewards | DONE | Planned |
-| 301 | Live Match Link | Phase 16: Live Streaming & Spectator Experience | TODO | Planned |
-| 302 | Spectator Live Scores | Phase 16: Live Streaming & Spectator Experience | TODO | Planned |
-| 303 | Stream Overlay Scoreboard | Phase 16: Live Streaming & Spectator Experience | TODO | Planned |
-| 304 | Broadcast Lower-Thirds | Phase 16: Live Streaming & Spectator Experience | TODO | Planned |
-| 305 | Text Commentary | Phase 16: Live Streaming & Spectator Experience | TODO | Planned |
-| 306 | AI Voice Commentary | Phase 16: Live Streaming & Spectator Experience | TODO | Planned |
-| 307 | Viewer Win Probability | Phase 16: Live Streaming & Spectator Experience | TODO | Planned |
-| 308 | Multi-Court Dashboard | Phase 16: Live Streaming & Spectator Experience | TODO | Planned |
-| 309 | Spectator Chat | Phase 16: Live Streaming & Spectator Experience | TODO | Planned |
-| 310 | Viewer Predictions | Phase 16: Live Streaming & Spectator Experience | TODO | Planned |
-| 311 | Auto Replay Inserts | Phase 16: Live Streaming & Spectator Experience | TODO | Planned |
-| 312 | Picture-in-Picture Score | Phase 16: Live Streaming & Spectator Experience | TODO | Planned |
-| 313 | Cast to TV | Phase 16: Live Streaming & Spectator Experience | TODO | Planned |
-| 314 | Stream to Social | Phase 16: Live Streaming & Spectator Experience | TODO | Planned |
-| 315 | Viewer Count | Phase 16: Live Streaming & Spectator Experience | TODO | Planned |
-| 316 | Delay-Safe Mode | Phase 16: Live Streaming & Spectator Experience | TODO | Planned |
-| 317 | Website Embed Widget | Phase 16: Live Streaming & Spectator Experience | TODO | Planned |
-| 318 | Referee View Broadcast | Phase 16: Live Streaming & Spectator Experience | TODO | Planned |
-| 319 | Stats Ticker | Phase 16: Live Streaming & Spectator Experience | TODO | Planned |
-| 320 | Fan Reactions | Phase 16: Live Streaming & Spectator Experience | TODO | Planned |
-| 321 | Auto Highlight Reel | Phase 17: Highlights, Replays & Content Creation | TODO | Planned |
-| 322 | Smash of the Day | Phase 17: Highlights, Replays & Content Creation | TODO | Planned |
-| 323 | Best Rally Clips | Phase 17: Highlights, Replays & Content Creation | TODO | Planned |
-| 324 | One-Tap Clip Trim | Phase 17: Highlights, Replays & Content Creation | TODO | Planned |
-| 325 | Slow-Motion Replay | Phase 17: Highlights, Replays & Content Creation | TODO | Planned |
-| 326 | Score Overlay Captions | Phase 17: Highlights, Replays & Content Creation | TODO | Planned |
-| 327 | Music Sync Reels | Phase 17: Highlights, Replays & Content Creation | TODO | Planned |
-| 328 | Share to Social | Phase 17: Highlights, Replays & Content Creation | TODO | Planned |
-| 329 | Match Story Cards | Phase 17: Highlights, Replays & Content Creation | TODO | Planned |
-| 330 | Season Recap Video | Phase 17: Highlights, Replays & Content Creation | TODO | Planned |
-| 331 | Photo Collage Summary | Phase 17: Highlights, Replays & Content Creation | TODO | Planned |
-| 332 | Sticker Pack | Phase 17: Highlights, Replays & Content Creation | TODO | Planned |
-| 333 | Custom Watermarks | Phase 17: Highlights, Replays & Content Creation | TODO | Planned |
-| 334 | Highlight Voting | Phase 17: Highlights, Replays & Content Creation | TODO | Planned |
-| 335 | Clip Library | Phase 17: Highlights, Replays & Content Creation | TODO | Planned |
-| 336 | Thumbnail Generator | Phase 17: Highlights, Replays & Content Creation | TODO | Planned |
-| 337 | AI Match Report Writer | Phase 17: Highlights, Replays & Content Creation | TODO | Planned |
-| 338 | Stat Infographics | Phase 17: Highlights, Replays & Content Creation | TODO | Planned |
-| 339 | Score Flow Time-Lapse | Phase 17: Highlights, Replays & Content Creation | TODO | Planned |
-| 340 | Scout Portfolio Reel | Phase 17: Highlights, Replays & Content Creation | TODO | Planned |
-| 341 | Racket Database | Phase 18: Gear, Equipment & Shop | TODO | Planned |
-| 342 | Racket Recommendation Quiz | Phase 18: Gear, Equipment & Shop | TODO | Planned |
-| 343 | Gear Inventory | Phase 18: Gear, Equipment & Shop | TODO | Planned |
-| 344 | String Replacement Reminders | Phase 18: Gear, Equipment & Shop | TODO | Planned |
-| 345 | Shuttle Usage Tracker | Phase 18: Gear, Equipment & Shop | TODO | Planned |
-| 346 | Shoe Wear Tracker | Phase 18: Gear, Equipment & Shop | TODO | Planned |
-| 347 | Gear Comparison | Phase 18: Gear, Equipment & Shop | TODO | Planned |
-| 348 | Used Gear Marketplace | Phase 18: Gear, Equipment & Shop | TODO | Planned |
-| 349 | Price Alerts | Phase 18: Gear, Equipment & Shop | TODO | Planned |
-| 350 | Local Shop Directory | Phase 18: Gear, Equipment & Shop | TODO | Planned |
-| 351 | Stringing Service Booking | Phase 18: Gear, Equipment & Shop | TODO | Planned |
-| 352 | Gear Reviews | Phase 18: Gear, Equipment & Shop | TODO | Planned |
-| 353 | Grip Size Guide | Phase 18: Gear, Equipment & Shop | TODO | Planned |
-| 354 | String Tension Advisor | Phase 18: Gear, Equipment & Shop | TODO | Planned |
-| 355 | Wishlist | Phase 18: Gear, Equipment & Shop | TODO | Planned |
-| 356 | Gear Bag Checklist | Phase 18: Gear, Equipment & Shop | TODO | Planned |
-| 357 | Authenticity Guide | Phase 18: Gear, Equipment & Shop | TODO | Planned |
-| 358 | Warranty Tracker | Phase 18: Gear, Equipment & Shop | TODO | Planned |
-| 359 | Brand Offers | Phase 18: Gear, Equipment & Shop | TODO | Planned |
-| 360 | Club Gear Swap | Phase 18: Gear, Equipment & Shop | TODO | Planned |
-| 361 | Technique Video Courses | Phase 19: Learning Academy | TODO | Planned |
-| 362 | Rules and Umpiring Course | Phase 19: Learning Academy | TODO | Planned |
-| 363 | Beginner Path | Phase 19: Learning Academy | TODO | Planned |
-| 364 | Interactive Tactics Board | Phase 19: Learning Academy | TODO | Planned |
-| 365 | Quizzes and Certificates | Phase 19: Learning Academy | TODO | Planned |
-| 366 | Pro Match Breakdowns | Phase 19: Learning Academy | TODO | Planned |
-| 367 | Glossary | Phase 19: Learning Academy | TODO | Planned |
-| 368 | Coach-Verified Content | Phase 19: Learning Academy | TODO | Planned |
-| 369 | Live Online Clinics | Phase 19: Learning Academy | TODO | Planned |
-| 370 | Q&A Forum | Phase 19: Learning Academy | TODO | Planned |
-| 371 | Daily Tip | Phase 19: Learning Academy | TODO | Planned |
-| 372 | AR Grip Tutorials | Phase 19: Learning Academy | TODO | Planned |
-| 373 | Footwork Visual Guides | Phase 19: Learning Academy | TODO | Planned |
-| 374 | Doubles Strategy Guide | Phase 19: Learning Academy | TODO | Planned |
-| 375 | Mental Game Course | Phase 19: Learning Academy | TODO | Planned |
-| 376 | Offline Lessons | Phase 19: Learning Academy | TODO | Planned |
-| 377 | Multi-Language Lessons | Phase 19: Learning Academy | TODO | Planned |
-| 378 | Progress Certificates | Phase 19: Learning Academy | TODO | Planned |
-| 379 | Kids Curriculum | Phase 19: Learning Academy | TODO | Planned |
-| 380 | Umpire Exam Prep | Phase 19: Learning Academy | TODO | Planned |
-| 381 | Smart Match Reminders | Phase 20: Notifications & Communication | TODO | Planned |
+| 301 | Live Match Link | Phase 16: Live Streaming & Spectator Experience | DONE | Planned |
+| 302 | Spectator Live Scores | Phase 16: Live Streaming & Spectator Experience | DONE | Planned |
+| 303 | Stream Overlay Scoreboard | Phase 16: Live Streaming & Spectator Experience | DONE | Planned |
+| 304 | Broadcast Lower-Thirds | Phase 16: Live Streaming & Spectator Experience | DONE | Planned |
+| 305 | Text Commentary | Phase 16: Live Streaming & Spectator Experience | DONE | Planned |
+| 306 | AI Voice Commentary | Phase 16: Live Streaming & Spectator Experience | DONE | Planned |
+| 307 | Viewer Win Probability | Phase 16: Live Streaming & Spectator Experience | DONE | Planned |
+| 308 | Multi-Court Dashboard | Phase 16: Live Streaming & Spectator Experience | DONE | Planned |
+| 309 | Spectator Chat | Phase 16: Live Streaming & Spectator Experience | DONE | Planned |
+| 310 | Viewer Predictions | Phase 16: Live Streaming & Spectator Experience | DONE | Planned |
+| 311 | Auto Replay Inserts | Phase 16: Live Streaming & Spectator Experience | DONE | Planned |
+| 312 | Picture-in-Picture Score | Phase 16: Live Streaming & Spectator Experience | DONE | Planned |
+| 313 | Cast to TV | Phase 16: Live Streaming & Spectator Experience | DONE | Planned |
+| 314 | Stream to Social | Phase 16: Live Streaming & Spectator Experience | DONE | Planned |
+| 315 | Viewer Count | Phase 16: Live Streaming & Spectator Experience | DONE | Planned |
+| 316 | Delay-Safe Mode | Phase 16: Live Streaming & Spectator Experience | DONE | Planned |
+| 317 | Website Embed Widget | Phase 16: Live Streaming & Spectator Experience | DONE | Planned |
+| 318 | Referee View Broadcast | Phase 16: Live Streaming & Spectator Experience | DONE | Planned |
+| 319 | Stats Ticker | Phase 16: Live Streaming & Spectator Experience | DONE | Planned |
+| 320 | Fan Reactions | Phase 16: Live Streaming & Spectator Experience | DONE | Planned |
+| 321 | Auto Highlight Reel | Phase 17: Highlights, Replays & Content Creation | DONE | Planned |
+| 322 | Smash of the Day | Phase 17: Highlights, Replays & Content Creation | DONE | Planned |
+| 323 | Best Rally Clips | Phase 17: Highlights, Replays & Content Creation | DONE | Planned |
+| 324 | One-Tap Clip Trim | Phase 17: Highlights, Replays & Content Creation | DONE | Planned |
+| 325 | Slow-Motion Replay | Phase 17: Highlights, Replays & Content Creation | DONE | Planned |
+| 326 | Score Overlay Captions | Phase 17: Highlights, Replays & Content Creation | DONE | Planned |
+| 327 | Music Sync Reels | Phase 17: Highlights, Replays & Content Creation | DONE | Planned |
+| 328 | Share to Social | Phase 17: Highlights, Replays & Content Creation | DONE | Planned |
+| 329 | Match Story Cards | Phase 17: Highlights, Replays & Content Creation | DONE | Planned |
+| 330 | Season Recap Video | Phase 17: Highlights, Replays & Content Creation | DONE | Planned |
+| 331 | Photo Collage Summary | Phase 17: Highlights, Replays & Content Creation | DONE | Planned |
+| 332 | Sticker Pack | Phase 17: Highlights, Replays & Content Creation | DONE | Planned |
+| 333 | Custom Watermarks | Phase 17: Highlights, Replays & Content Creation | DONE | Planned |
+| 334 | Highlight Voting | Phase 17: Highlights, Replays & Content Creation | DONE | Planned |
+| 335 | Clip Library | Phase 17: Highlights, Replays & Content Creation | DONE | Planned |
+| 336 | Thumbnail Generator | Phase 17: Highlights, Replays & Content Creation | DONE | Planned |
+| 337 | AI Match Report Writer | Phase 17: Highlights, Replays & Content Creation | DONE | Planned |
+| 338 | Stat Infographics | Phase 17: Highlights, Replays & Content Creation | DONE | Planned |
+| 339 | Score Flow Time-Lapse | Phase 17: Highlights, Replays & Content Creation | DONE | Planned |
+| 340 | Scout Portfolio Reel | Phase 17: Highlights, Replays & Content Creation | DONE | Planned |
+| 341 | Racket Database | Phase 18: Gear, Equipment & Shop | DONE | Planned |
+| 342 | Racket Recommendation Quiz | Phase 18: Gear, Equipment & Shop | DONE | Planned |
+| 343 | Gear Inventory | Phase 18: Gear, Equipment & Shop | DONE | Planned |
+| 344 | String Replacement Reminders | Phase 18: Gear, Equipment & Shop | DONE | Planned |
+| 345 | Shuttle Usage Tracker | Phase 18: Gear, Equipment & Shop | DONE | Planned |
+| 346 | Shoe Wear Tracker | Phase 18: Gear, Equipment & Shop | DONE | Planned |
+| 347 | Gear Comparison | Phase 18: Gear, Equipment & Shop | DONE | Planned |
+| 348 | Used Gear Marketplace | Phase 18: Gear, Equipment & Shop | DONE | Planned |
+| 349 | Price Alerts | Phase 18: Gear, Equipment & Shop | DONE | Planned |
+| 350 | Local Shop Directory | Phase 18: Gear, Equipment & Shop | DONE | Planned |
+| 351 | Stringing Service Booking | Phase 18: Gear, Equipment & Shop | DONE | Planned |
+| 352 | Gear Reviews | Phase 18: Gear, Equipment & Shop | DONE | Planned |
+| 353 | Grip Size Guide | Phase 18: Gear, Equipment & Shop | DONE | Planned |
+| 354 | String Tension Advisor | Phase 18: Gear, Equipment & Shop | DONE | Planned |
+| 355 | Wishlist | Phase 18: Gear, Equipment & Shop | DONE | Planned |
+| 356 | Gear Bag Checklist | Phase 18: Gear, Equipment & Shop | DONE | Planned |
+| 357 | Authenticity Guide | Phase 18: Gear, Equipment & Shop | DONE | Planned |
+| 358 | Warranty Tracker | Phase 18: Gear, Equipment & Shop | DONE | Planned |
+| 359 | Brand Offers | Phase 18: Gear, Equipment & Shop | DONE | Planned |
+| 360 | Club Gear Swap | Phase 18: Gear, Equipment & Shop | DONE | Planned |
+| 361 | Technique Video Courses | Phase 19: Learning Academy | DONE | Planned |
+| 362 | Rules and Umpiring Course | Phase 19: Learning Academy | DONE | Planned |
+| 363 | Beginner Path | Phase 19: Learning Academy | DONE | Planned |
+| 364 | Interactive Tactics Board | Phase 19: Learning Academy | DONE | Planned |
+| 365 | Quizzes and Certificates | Phase 19: Learning Academy | DONE | Planned |
+| 366 | Pro Match Breakdowns | Phase 19: Learning Academy | DONE | Planned |
+| 367 | Glossary | Phase 19: Learning Academy | DONE | Planned |
+| 368 | Coach-Verified Content | Phase 19: Learning Academy | DONE | Planned |
+| 369 | Live Online Clinics | Phase 19: Learning Academy | DONE | Planned |
+| 370 | Q&A Forum | Phase 19: Learning Academy | DONE | Planned |
+| 371 | Daily Tip | Phase 19: Learning Academy | DONE | Planned |
+| 372 | AR Grip Tutorials | Phase 19: Learning Academy | DONE | Planned |
+| 373 | Footwork Visual Guides | Phase 19: Learning Academy | DONE | Planned |
+| 374 | Doubles Strategy Guide | Phase 19: Learning Academy | DONE | Planned |
+| 375 | Mental Game Course | Phase 19: Learning Academy | DONE | Planned |
+| 376 | Offline Lessons | Phase 19: Learning Academy | DONE | Planned |
+| 377 | Multi-Language Lessons | Phase 19: Learning Academy | DONE | Planned |
+| 378 | Progress Certificates | Phase 19: Learning Academy | DONE | Planned |
+| 379 | Kids Curriculum | Phase 19: Learning Academy | DONE | Planned |
+| 380 | Umpire Exam Prep | Phase 19: Learning Academy | DONE | Planned |
+| 381 | Smart Match Reminders | Phase 20: Notifications & Communication | DONE | Planned |
 | 382 | Quiet Streak Banners | Phase 20: Notifications & Communication | EXISTS | Verified in Step 0 audit |
-| 383 | Smart Notification Timing | Phase 20: Notifications & Communication | TODO | Planned |
-| 384 | Weather Alerts | Phase 20: Notifications & Communication | TODO | Planned |
-| 385 | Friend Activity Alerts | Phase 20: Notifications & Communication | TODO | Planned |
-| 386 | Rank Change Alerts | Phase 20: Notifications & Communication | TODO | Planned |
-| 387 | Tournament Updates | Phase 20: Notifications & Communication | TODO | Planned |
-| 388 | Booking Confirmations | Phase 20: Notifications & Communication | TODO | Planned |
-| 389 | WhatsApp Notifications | Phase 20: Notifications & Communication | TODO | Planned |
-| 390 | Weekly Email Digest | Phase 20: Notifications & Communication | TODO | Planned |
-| 391 | In-App Inbox | Phase 20: Notifications & Communication | TODO | Planned |
-| 392 | Granular Controls | Phase 20: Notifications & Communication | TODO | Planned |
-| 393 | Voice Announcements | Phase 20: Notifications & Communication | TODO | Planned |
-| 394 | Calendar Sync | Phase 20: Notifications & Communication | TODO | Planned |
+| 383 | Smart Notification Timing | Phase 20: Notifications & Communication | DONE | Planned |
+| 384 | Weather Alerts | Phase 20: Notifications & Communication | DONE | Planned |
+| 385 | Friend Activity Alerts | Phase 20: Notifications & Communication | DONE | Planned |
+| 386 | Rank Change Alerts | Phase 20: Notifications & Communication | DONE | Planned |
+| 387 | Tournament Updates | Phase 20: Notifications & Communication | DONE | Planned |
+| 388 | Booking Confirmations | Phase 20: Notifications & Communication | DONE | Planned |
+| 389 | WhatsApp Notifications | Phase 20: Notifications & Communication | DONE | Planned |
+| 390 | Weekly Email Digest | Phase 20: Notifications & Communication | DONE | Planned |
+| 391 | In-App Inbox | Phase 20: Notifications & Communication | DONE | Planned |
+| 392 | Granular Controls | Phase 20: Notifications & Communication | DONE | Planned |
+| 393 | Voice Announcements | Phase 20: Notifications & Communication | DONE | Planned |
+| 394 | Calendar Sync | Phase 20: Notifications & Communication | DONE | Planned |
 | 395 | Invite via Link | Phase 20: Notifications & Communication | EXISTS | Verified in Step 0 audit |
-| 396 | Quiet Hours | Phase 20: Notifications & Communication | TODO | Planned |
-| 397 | Live Game Push | Phase 20: Notifications & Communication | TODO | Planned |
-| 398 | Missed-Match Catch-Up | Phase 20: Notifications & Communication | TODO | Planned |
-| 399 | Coach Messages | Phase 20: Notifications & Communication | TODO | Planned |
-| 400 | Club Broadcasts | Phase 20: Notifications & Communication | TODO | Planned |
+| 396 | Quiet Hours | Phase 20: Notifications & Communication | DONE | Planned |
+| 397 | Live Game Push | Phase 20: Notifications & Communication | DONE | Planned |
+| 398 | Missed-Match Catch-Up | Phase 20: Notifications & Communication | DONE | Planned |
+| 399 | Coach Messages | Phase 20: Notifications & Communication | DONE | Planned |
+| 400 | Club Broadcasts | Phase 20: Notifications & Communication | DONE | Planned |
 | 401 | iOS-Style Clean Design | Phase 21: UX, Accessibility & Personalization | EXISTS | Verified in Step 0 audit |
 | 402 | Dark Light AMOLED Themes | Phase 21: UX, Accessibility & Personalization | EXISTS | Verified in Step 0 audit |
 | 403 | One-Hand Mode | Phase 21: UX, Accessibility & Personalization | EXISTS | Verified in Step 0 audit |
