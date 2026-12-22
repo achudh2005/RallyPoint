@@ -35,6 +35,7 @@ import { watchCompanion } from '../../mobile/watchBridge.js';
 import { useFeatureFlagsStore } from '../../store/featureFlagsStore.js';
 import { PlayerCard } from './PlayerCard.js';
 import { ServiceCourtMiniDiagram } from './ServiceCourtMiniDiagram.js';
+import { WarmupTimerPill } from './WarmupTimerPill.js';
 import { QuickEditSheet } from './QuickEditSheet.js';
 import { PlayerDetailSheet } from './PlayerDetailSheet.js';
 import { computeStreaks, type StreakMilestoneAlert, type StreakAlertsConfig } from '@rallypoint/scoring-rules';
@@ -879,6 +880,9 @@ export const AppleScoringScreen: React.FC = () => {
           sideBName={config.sideB.name}
         />
       )}
+
+      {/* BWF 2-Minute Knock-Up Warm-Up Timer (Feature 4/10) */}
+      {!isCompleted && events.length === 0 && <WarmupTimerPill />}
 
       {/* Main Scoring Arena */}
       <main className="flex-1 flex flex-col landscape:flex-row overflow-hidden relative">
