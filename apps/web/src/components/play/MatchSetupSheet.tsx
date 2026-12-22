@@ -12,6 +12,7 @@ import { useRankingStore } from '../../store/rankingStore.js';
 import { useMatchStore } from '../../store/matchStore.js';
 import { useAlertsSettingsStore } from '../../store/alertsSettingsStore.js';
 import { useMatchTemplatesStore } from '../../store/matchTemplatesStore.js';
+import { H2HPreviewCard } from './H2HPreviewCard.js';
 import { ScoringFormat, type ShutoutConfig } from '@rallypoint/scoring-rules';
 import { Search, Sparkles, Check, ArrowRight, ArrowLeft } from 'lucide-react';
 
@@ -788,6 +789,14 @@ export const MatchSetupSheet: React.FC<MatchSetupSheetProps> = ({
                 {isFlippingCoin ? 'Flipping...' : 'Flip a Coin'}
               </Button>
             </div>
+
+            {/* Head-to-Head Quick Preview (Feature 5/10) */}
+            <H2HPreviewCard
+              sideAPlayerIds={isDoubles ? selectedPlayerIds.slice(0, 2) : [selectedPlayerIds[0] || 'p1']}
+              sideBPlayerIds={isDoubles ? selectedPlayerIds.slice(2, 4) : [selectedPlayerIds[1] || 'p2']}
+              sideAName={sideAName}
+              sideBName={sideBName}
+            />
 
             {/* Start Match CTA */}
             <div className="space-y-2">
