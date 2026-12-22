@@ -1,17 +1,31 @@
 import React from 'react';
 import type { MatchState } from '@rallypoint/engine';
-import { Maximize2, Minimize2, ArrowLeft, Trophy } from 'lucide-react';
+import { Maximize2, Minimize2, ArrowLeft, Trophy, Palette } from 'lucide-react';
+import { useAlertsSettingsStore, type ScoreboardTheme } from '../../store/alertsSettingsStore.js';
 
 export interface TVScoreboardScreenProps {
   state: MatchState;
   onExit: () => void;
 }
 
+const THEME_CLASSES: Record<ScoreboardTheme, string> = {
+  bwf: 'bg-[#0B0B0E] text-white',
+  neon: 'bg-[#070312] text-cyan-50',
+  minimal: 'bg-zinc-950 text-zinc-100',
+  broadcast: 'bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 text-white',
+};
+
 export const TVScoreboardScreen: React.FC<TVScoreboardScreenProps> = ({
   state,
   onExit,
 }) => {
   const [isFullscreen, setIsFullscreen] = React.useState(false);
+  const { scoreboardTheme, setScoreboardTheme } = useAlertsSettingsStore();
+  const themes: ScoreboardTheme[] = ['bwf', 'neon', 'minimal', 'broadcast'];
+  const cycleTheme = () => {
+    const next = themes[(themes.indexOf(scoreboardTheme) + 1) % themes.length]!;
+    setScoreboardTheme(next);
+  };
 
   const toggleFullscreen = () => {
     if (!document.fullscreenElement) {
@@ -29,7 +43,11 @@ export const TVScoreboardScreen: React.FC<TVScoreboardScreenProps> = ({
   const serverSide = serveState?.serverSide;
 
   return (
-    <div className="fixed inset-0 bg-[#0B0B0E] text-white flex flex-col z-50 select-none overflow-hidden font-sans">
+    <div
+      data-testid="tv-scoreboard-root"
+      data-theme={scoreboardTheme}
+      className={`fixed inset-0 flex flex-col z-50 select-none overflow-hidden font-sans ${THEME_CLASSES[scoreboardTheme]}`}
+    >
       {/* Top Header Bar */}
       <header className="px-6 py-4 flex items-center justify-between border-b border-white/10 bg-black/40 backdrop-blur-md">
         <div className="flex items-center gap-4">
@@ -46,6 +64,15 @@ export const TVScoreboardScreen: React.FC<TVScoreboardScreenProps> = ({
         </div>
 
         <div className="flex items-center gap-3">
+          <button
+            onClick={cycleTheme}
+            data-testid="tv-theme-toggle"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-semibold uppercase"
+            title="Switch Scoreboard Theme"
+          >
+            <Palette className="w-3.5 h-3.5" />
+            <span>{scoreboardTheme}</span>
+          </button>
           <span className="text-xs text-neutral-400 font-medium">
             Best of {config.bestOf} • First to {config.pointsToWinGame}
           </span>

@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   RotateCcw,
+  RotateCw,
   MoreHorizontal,
   ChevronLeft,
   X,
@@ -10,6 +11,11 @@ import {
   FileText,
   Tv,
   Edit3,
+  Mic,
+  MicOff,
+  Shield,
+  Watch,
+  Flag,
 } from 'lucide-react';
 import {
   ScoreNumberRoll,
@@ -24,6 +30,9 @@ import { nativeKeepAwake } from '../../mobile/keepAwake.js';
 import { registerBackHandler } from '../../mobile/backButton.js';
 import { nativeHaptics } from '../../mobile/haptics.js';
 import { nativeNotifications } from '../../mobile/notifications.js';
+import { startVoiceListener, isVoiceRecognitionSupported } from '../../mobile/voiceScoring.js';
+import { watchCompanion } from '../../mobile/watchBridge.js';
+import { useFeatureFlagsStore } from '../../store/featureFlagsStore.js';
 import { PlayerCard } from './PlayerCard.js';
 import { QuickEditSheet } from './QuickEditSheet.js';
 import { PlayerDetailSheet } from './PlayerDetailSheet.js';
@@ -47,6 +56,17 @@ export const AppleScoringScreen: React.FC = () => {
     recordPlayerAction,
     recordUnattributedPoint,
     undoAction,
+    redoAction,
+    redoStack,
+    rallyShots,
+    incrementRallyShot,
+    refereeMode,
+    toggleRefereeMode,
+    recordIncident,
+    resolveChallenge,
+    challengesRemainingA,
+    challengesRemainingB,
+    matchIncidents,
     editAction,
     chooseSettingChoice,
     toggleInterval,
@@ -82,6 +102,12 @@ export const AppleScoringScreen: React.FC = () => {
   const [pendingPointPlayerId, setPendingPointPlayerId] = useState<string | null>(null);
   const [pendingPointSide, setPendingPointSide] = useState<'A' | 'B' | null>(null);
   const [pendingScoreTapSide, setPendingScoreTapSide] = useState<Side | null>(null);
+  const [voiceActive, setVoiceActive] = useState(false);
+  const [voiceStatusMsg, setVoiceStatusMsg] = useState<string | null>(null);
+  const [showWatchSheet, setShowWatchSheet] = useState(false);
+  const [showChallengeSheet, setShowChallengeSheet] = useState(false);
+  const isFeatureEnabled = useFeatureFlagsStore((s) => s.isFeatureEnabled);
+  const lockScreenScoreEnabled = useAlertsSettingsStore((s) => s.lockScreenScoreEnabled);
 
   const tagTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const undoToastTimeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -126,6 +152,65 @@ export const AppleScoringScreen: React.FC = () => {
       nativeKeepAwake.disable();
     };
   }, [match?.status]);
+
+  // Lock-Screen Live Score Notification (Feature 13)
+  useEffect(() => {
+    if (!match || !lockScreenScoreEnabled || !isFeatureEnabled(13)) return;
+    if (match.status === 'IN_PROGRESS') {
+      nativeNotifications.updateLiveMatchNotification(
+        match.currentScoreA,
+        match.currentScoreB,
+        match.config.sideA.name,
+        match.config.sideB.name,
+        match.currentGameNumber
+      );
+    } else if (match.status === 'COMPLETED') {
+      nativeNotifications.clearLiveMatchNotification();
+    }
+  }, [match?.currentScoreA, match?.currentScoreB, match?.currentGameNumber, match?.status, lockScreenScoreEnabled, isFeatureEnabled]);
+
+  // Watch Companion Subscription (Feature 6)
+  useEffect(() => {
+    if (!isFeatureEnabled(6)) return;
+    return watchCompanion.subscribe((ev) => {
+      if (ev.type === 'POINT_A') recordUnattributedPoint('A');
+      else if (ev.type === 'POINT_B') recordUnattributedPoint('B');
+      else if (ev.type === 'UNDO') undoAction();
+    });
+  }, [isFeatureEnabled, recordUnattributedPoint, undoAction]);
+
+  // Voice Scoring Listener (Feature 5)
+  useEffect(() => {
+    if (!voiceActive || !match) return;
+    const voicePlayers = [
+      { id: match.config.sideA.playerIds[0] || 'p1', name: match.config.sideA.playerNames?.[0] || match.config.sideA.name, side: 'A' as const },
+      ...(match.config.sideA.playerIds[1] ? [{ id: match.config.sideA.playerIds[1], name: match.config.sideA.playerNames?.[1] || 'A2', side: 'A' as const }] : []),
+      { id: match.config.sideB.playerIds[0] || 'p3', name: match.config.sideB.playerNames?.[0] || match.config.sideB.name, side: 'B' as const },
+      ...(match.config.sideB.playerIds[1] ? [{ id: match.config.sideB.playerIds[1], name: match.config.sideB.playerNames?.[1] || 'B2', side: 'B' as const }] : []),
+    ];
+    return startVoiceListener(
+      voicePlayers,
+      (cmd) => {
+        if (cmd.type === 'POINT') {
+          recordPlayerAction(cmd.playerId, 'POINT');
+          setVoiceStatusMsg(`Voice: +1 ${cmd.playerName}`);
+        } else if (cmd.type === 'DROP') {
+          recordPlayerAction(cmd.playerId, 'DROP');
+          setVoiceStatusMsg(`Voice: Drop ${cmd.playerName}`);
+        } else if (cmd.type === 'UNDO') {
+          undoAction();
+          setVoiceStatusMsg('Voice: Undo');
+        } else if (cmd.type === 'REDO') {
+          redoAction();
+          setVoiceStatusMsg('Voice: Redo');
+        }
+      },
+      (err) => {
+        setVoiceStatusMsg(err);
+        setVoiceActive(false);
+      }
+    );
+  }, [voiceActive, match?.config.id]);
 
   // Detect serve change in Service Point scoring
   useEffect(() => {
@@ -629,6 +714,28 @@ export const AppleScoringScreen: React.FC = () => {
 
         {/* Action icons */}
         <div className="flex items-center gap-1">
+          {isFeatureEnabled(5) && (
+            <button
+              onClick={() => {
+                nativeHaptics.selection();
+                if (!voiceActive && !isVoiceRecognitionSupported()) {
+                  setVoiceStatusMsg('Voice recognition unsupported on this device');
+                  setTimeout(() => setVoiceStatusMsg(null), 2500);
+                  return;
+                }
+                setVoiceActive((v) => !v);
+              }}
+              className={`w-8 h-8 flex items-center justify-center rounded-full transition-colors ${
+                voiceActive
+                  ? 'bg-emerald-500 text-white animate-pulse'
+                  : 'hover:bg-black/5 dark:hover:bg-white/10 text-slate-600 dark:text-zinc-300'
+              }`}
+              aria-label="Toggle Voice Scoring"
+              title="Voice Scoring (Experimental)"
+            >
+              {voiceActive ? <Mic className="w-4 h-4" /> : <MicOff className="w-4 h-4" />}
+            </button>
+          )}
           <button
             onClick={() => {
               nativeHaptics.selection();
@@ -663,6 +770,55 @@ export const AppleScoringScreen: React.FC = () => {
           </button>
         </div>
       </header>
+
+      {/* Voice Status Banner */}
+      {voiceStatusMsg && (
+        <div className="bg-blue-500/10 border-b border-blue-500/20 py-1 px-4 text-center text-xs font-semibold text-blue-600 dark:text-blue-400">
+          🎙️ {voiceStatusMsg}
+        </div>
+      )}
+
+      {/* Referee / Umpire Mode Bar (Features 15, 16, 17) */}
+      {refereeMode && (
+        <div
+          data-testid="referee-mode-bar"
+          className="bg-slate-900 text-white px-3 py-1.5 flex items-center justify-between gap-2 text-[11px] border-b border-white/10 overflow-x-auto"
+        >
+          <span className="font-bold text-amber-400 uppercase tracking-wider shrink-0">
+            Umpire
+          </span>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => recordIncident({ type: 'LET', side: 'A', reason: 'Let called' })}
+              className="px-2 py-1 rounded-md bg-white/10 hover:bg-white/20 font-semibold"
+            >
+              Let
+            </button>
+            <button
+              type="button"
+              onClick={() => recordIncident({ type: 'SERVICE_FAULT', side: serveState?.serverSide || 'A', reason: 'Service fault' })}
+              className="px-2 py-1 rounded-md bg-amber-500/20 text-amber-300 font-semibold"
+            >
+              Svc Fault
+            </button>
+            <button
+              type="button"
+              onClick={() => recordIncident({ type: 'FOOT_FAULT', side: serveState?.serverSide || 'A', reason: 'Foot fault' })}
+              className="px-2 py-1 rounded-md bg-rose-500/20 text-rose-300 font-semibold"
+            >
+              Foot Fault
+            </button>
+            <button
+              type="button"
+              onClick={() => setShowChallengeSheet(true)}
+              className="px-2 py-1 rounded-md bg-blue-500/20 text-blue-300 font-semibold"
+            >
+              Challenge ({challengesRemainingA}/{challengesRemainingB})
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* Serve Notice Banner (Service Point mode) */}
       <AnimatePresence>
@@ -1038,16 +1194,48 @@ export const AppleScoringScreen: React.FC = () => {
           <span>Actions ({events.length})</span>
         </button>
 
-        {/* Center: Prominent Undo Button */}
-        <button
-          onClick={handleUndo}
-          disabled={events.length === 0}
-          className="flex items-center justify-center gap-2 px-6 py-2.5 min-h-[48px] rounded-full text-xs font-bold bg-slate-100 dark:bg-zinc-800 text-slate-800 dark:text-zinc-200 hover:bg-slate-200 dark:hover:bg-zinc-700 disabled:opacity-30 disabled:pointer-events-none transition-transform active:scale-95 shadow-xs"
-          aria-label="Undo last point"
-        >
-          <RotateCcw className="w-4 h-4 stroke-[2.5]" />
-          <span>Undo</span>
-        </button>
+        {/* Center: Prominent Undo + Redo + Rally Shot Counter */}
+        <div className="flex items-center gap-2">
+          <button
+            onClick={handleUndo}
+            disabled={events.length === 0}
+            className="flex items-center justify-center gap-1.5 px-5 py-2.5 min-h-[48px] rounded-full text-xs font-bold bg-slate-100 dark:bg-zinc-800 text-slate-800 dark:text-zinc-200 hover:bg-slate-200 dark:hover:bg-zinc-700 disabled:opacity-30 disabled:pointer-events-none transition-transform active:scale-95 shadow-xs"
+            aria-label="Undo last point"
+          >
+            <RotateCcw className="w-4 h-4 stroke-[2.5]" />
+            <span>Undo</span>
+          </button>
+
+          {isFeatureEnabled(2) && redoStack.length > 0 && (
+            <button
+              onClick={() => {
+                nativeHaptics.selection();
+                redoAction();
+              }}
+              data-testid="redo-btn"
+              className="flex items-center justify-center gap-1 px-3.5 py-2.5 min-h-[48px] rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/25 transition-transform active:scale-95"
+              aria-label="Redo last undone action"
+            >
+              <RotateCw className="w-4 h-4" />
+              <span>Redo</span>
+            </button>
+          )}
+
+          {isFeatureEnabled(8) && (
+            <button
+              type="button"
+              onClick={() => {
+                nativeHaptics.selection();
+                incrementRallyShot();
+              }}
+              data-testid="rally-shot-counter-btn"
+              className="flex items-center justify-center px-3 py-2.5 min-h-[48px] rounded-full text-xs font-mono font-bold bg-blue-500/10 text-blue-600 dark:text-blue-400 hover:bg-blue-500/20 active:scale-95"
+              title="Count rally shots"
+            >
+              +{rallyShots} shots
+            </button>
+          )}
+        </div>
 
         {/* Right: Game counter */}
         <div className="text-xs text-slate-400 dark:text-zinc-500 font-mono font-medium">
@@ -1290,12 +1478,64 @@ export const AppleScoringScreen: React.FC = () => {
           >
             <div className="flex items-center gap-3">
               <FileText className="w-5 h-5 text-blue-500" />
-              <span>Match Details & Events Log</span>
+              <span>Match Details &amp; Events Log</span>
             </div>
             <span className="text-xs text-slate-400">
               {events.length} events
             </span>
           </button>
+
+          {isFeatureEnabled(15) && (
+            <button
+              onClick={() => {
+                toggleRefereeMode();
+                setShowMoreMenu(false);
+              }}
+              className="w-full flex items-center justify-between p-3.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 text-left text-sm font-medium transition-colors"
+            >
+              <div className="flex items-center gap-3">
+                <Shield className="w-5 h-5 text-amber-500" />
+                <span>Referee / Umpire Mode</span>
+              </div>
+              <span className="text-xs font-bold text-emerald-500">
+                {refereeMode ? 'ON' : 'OFF'}
+              </span>
+            </button>
+          )}
+
+          {isFeatureEnabled(17) && (
+            <button
+              onClick={() => {
+                setShowMoreMenu(false);
+                setShowChallengeSheet(true);
+              }}
+              className="w-full flex items-center justify-between p-3.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 text-left text-sm font-medium transition-colors"
+            >
+              <div className="flex items-center gap-3">
+                <Flag className="w-5 h-5 text-indigo-500" />
+                <span>Challenge Review Request</span>
+              </div>
+              <span className="text-xs text-slate-400">
+                {challengesRemainingA} / {challengesRemainingB} left
+              </span>
+            </button>
+          )}
+
+          {isFeatureEnabled(6) && (
+            <button
+              onClick={() => {
+                setShowMoreMenu(false);
+                setShowWatchSheet(true);
+              }}
+              className="w-full flex items-center justify-between p-3.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 text-left text-sm font-medium transition-colors"
+            >
+              <div className="flex items-center gap-3">
+                <Watch className="w-5 h-5 text-purple-500" />
+                <span>Watch Companion (Experimental)</span>
+              </div>
+              <span className="text-xs text-slate-400">Pair</span>
+            </button>
+          )}
 
           <div className="h-px bg-black/5 dark:bg-white/10 my-2" />
 
@@ -1640,6 +1880,80 @@ export const AppleScoringScreen: React.FC = () => {
             </div>
           );
         })()}
+      </BottomSheet>
+
+      {/* Challenge Review Request Sheet (Feature 17) */}
+      <BottomSheet
+        isOpen={showChallengeSheet}
+        onClose={() => setShowChallengeSheet(false)}
+        title="Challenge Review Request"
+      >
+        <div className="space-y-4 pt-2 pb-4 text-xs">
+          <p className="text-slate-500 dark:text-zinc-400">
+            BWF-style Hawkeye / Line-call review. Overturning reverts the last point; upholding deducts 1 challenge.
+          </p>
+          <div className="grid grid-cols-2 gap-3">
+            <div className="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 space-y-2">
+              <p className="font-bold text-emerald-700 dark:text-emerald-300 truncate">{config.sideA.name}</p>
+              <p className="text-[11px] text-slate-500">Challenges left: {challengesRemainingA}</p>
+              <div className="flex flex-col gap-1.5">
+                <Button size="sm" variant="primary" disabled={challengesRemainingA === 0} onClick={() => { resolveChallenge('A', 'OVERTURNED'); setShowChallengeSheet(false); }}>
+                  Overturned
+                </Button>
+                <Button size="sm" variant="secondary" disabled={challengesRemainingA === 0} onClick={() => { resolveChallenge('A', 'UPHELD'); setShowChallengeSheet(false); }}>
+                  Upheld
+                </Button>
+              </div>
+            </div>
+            <div className="p-3 rounded-2xl bg-blue-500/10 border border-blue-500/20 space-y-2">
+              <p className="font-bold text-blue-700 dark:text-blue-300 truncate">{config.sideB.name}</p>
+              <p className="text-[11px] text-slate-500">Challenges left: {challengesRemainingB}</p>
+              <div className="flex flex-col gap-1.5">
+                <Button size="sm" variant="primary" disabled={challengesRemainingB === 0} onClick={() => { resolveChallenge('B', 'OVERTURNED'); setShowChallengeSheet(false); }}>
+                  Overturned
+                </Button>
+                <Button size="sm" variant="secondary" disabled={challengesRemainingB === 0} onClick={() => { resolveChallenge('B', 'UPHELD'); setShowChallengeSheet(false); }}>
+                  Upheld
+                </Button>
+              </div>
+            </div>
+          </div>
+          {matchIncidents.length > 0 && (
+            <div className="pt-2 border-t border-black/5 dark:border-white/10 space-y-1">
+              <span className="font-bold uppercase text-[10px] text-slate-400">Recent Calls &amp; Challenges</span>
+              {matchIncidents.slice(0, 5).map((inc) => (
+                <div key={inc.id} className="flex justify-between text-[11px] py-1">
+                  <span>G{inc.gameNumber} ({inc.scoreA}-{inc.scoreB}) • {inc.type}</span>
+                  <span className="text-slate-400">{inc.outcome || inc.reason}</span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </BottomSheet>
+
+      {/* Watch Companion Sheet (Feature 6) */}
+      <BottomSheet
+        isOpen={showWatchSheet}
+        onClose={() => setShowWatchSheet(false)}
+        title="Watch Companion (Experimental)"
+      >
+        <div className="space-y-4 pt-2 pb-4 text-xs">
+          <p className="text-slate-500 dark:text-zinc-400">
+            Connect Wear OS / Apple Watch to score rallies via wrist taps. Use the buttons below to test wrist-tap triggers:
+          </p>
+          <div className="grid grid-cols-3 gap-2">
+            <Button size="sm" variant="primary" onClick={() => watchCompanion.emitWristTap('POINT_A')}>
+              Tap Side A
+            </Button>
+            <Button size="sm" variant="primary" onClick={() => watchCompanion.emitWristTap('POINT_B')}>
+              Tap Side B
+            </Button>
+            <Button size="sm" variant="secondary" onClick={() => watchCompanion.emitWristTap('UNDO')}>
+              Wrist Undo
+            </Button>
+          </div>
+        </div>
       </BottomSheet>
     </div>
   );

@@ -11,6 +11,7 @@ import {
 import { useRankingStore } from '../../store/rankingStore.js';
 import { useMatchStore } from '../../store/matchStore.js';
 import { useAlertsSettingsStore } from '../../store/alertsSettingsStore.js';
+import { useMatchTemplatesStore } from '../../store/matchTemplatesStore.js';
 import { ScoringFormat, type ShutoutConfig } from '@rallypoint/scoring-rules';
 import { Search, Sparkles, Check, ArrowRight, ArrowLeft } from 'lucide-react';
 
@@ -28,6 +29,8 @@ export const MatchSetupSheet: React.FC<MatchSetupSheetProps> = ({
   const { communityPlayers, addCommunityPlayer, autoSuggestDoublesPairs } = useRankingStore();
   const { startMatch } = useMatchStore();
   const { lastShutoutConfig, setLastShutoutConfig } = useAlertsSettingsStore();
+  const { saveTemplate } = useMatchTemplatesStore();
+  const [templateSaved, setTemplateSaved] = useState(false);
 
   const [step, setStep] = useState<1 | 2 | 3>(1);
 
@@ -505,6 +508,64 @@ export const MatchSetupSheet: React.FC<MatchSetupSheetProps> = ({
               </button>
               {showAdvanced && (
                 <div className="pt-3 space-y-3 text-xs text-neutral-500 dark:text-neutral-400 border-t border-neutral-200/60 dark:border-neutral-800/80 mt-2">
+                  {/* Rule Presets (Features 33, 36, 37, 38) */}
+                  <div className="space-y-1.5">
+                    <span className="font-semibold text-neutral-600 dark:text-neutral-300 block">Quick Rule Presets:</span>
+                    <div className="flex flex-wrap gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSystemType('RALLY');
+                          setTargetScore('21');
+                          setUseCustomRules(false);
+                          setBestOf(3);
+                        }}
+                        className="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-semibold"
+                      >
+                        BWF Official (21)
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSystemType('RALLY');
+                          setTargetScore('11');
+                          setCustomTarget(11);
+                          setCustomWinBy(1);
+                          setCustomCap(11);
+                          setUseCustomRules(true);
+                          setBestOf(1);
+                        }}
+                        className="px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-700 dark:text-amber-300 font-semibold"
+                      >
+                        Kids Mode (11)
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSystemType('RALLY');
+                          setTargetScore('21');
+                          setCustomTarget(21);
+                          setCustomWinBy(2);
+                          setCustomCap(30);
+                          setUseCustomRules(true);
+                        }}
+                        className="px-2.5 py-1 rounded-full bg-blue-500/10 text-blue-700 dark:text-blue-300 font-semibold"
+                      >
+                        Para-Badminton
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setCustomWinBy(1);
+                          setCustomCap(customTarget);
+                          setUseCustomRules(true);
+                        }}
+                        className="px-2.5 py-1 rounded-full bg-rose-500/10 text-rose-700 dark:text-rose-300 font-semibold"
+                      >
+                        Sudden Death
+                      </button>
+                    </div>
+                  </div>
                   <div className="flex justify-between items-center">
                     <span>Use Custom Format Rules</span>
                     <input
@@ -729,9 +790,36 @@ export const MatchSetupSheet: React.FC<MatchSetupSheetProps> = ({
             </div>
 
             {/* Start Match CTA */}
-            <Button variant="primary" size="lg" fullWidth onClick={handleStart}>
-              Start Match
-            </Button>
+            <div className="space-y-2">
+              <Button variant="primary" size="lg" fullWidth onClick={handleStart}>
+                Start Match
+              </Button>
+              <Button
+                variant="secondary"
+                size="md"
+                fullWidth
+                onClick={() => {
+                  const pNames = selectedPlayerIds.map(
+                    (id) => communityPlayers.find((p) => p.id === id)?.displayName || id
+                  );
+                  saveTemplate({
+                    name: `${sideAName} vs ${sideBName}`,
+                    mode: isDoubles ? 'doubles' : 'singles',
+                    scoringFormat: getResolvedScoringFormat(),
+                    bestOf,
+                    playerIds: selectedPlayerIds,
+                    playerNames: pNames,
+                    shutout: shutoutEnabled
+                      ? { enabled: true, target: shutoutTarget, effect: shutoutEffect, applyInDecider: shutoutDecider }
+                      : undefined,
+                  });
+                  setTemplateSaved(true);
+                  setTimeout(() => setTemplateSaved(false), 2000);
+                }}
+              >
+                {templateSaved ? '✓ Saved as Quick Template' : 'Save as Quick Template'}
+              </Button>
+            </div>
           </div>
         )}
       </div>

@@ -30,4 +30,42 @@ export const nativeNotifications = {
       // Ignore gracefully in unsupported environments
     }
   },
+
+  updateLiveMatchNotification: async (
+    scoreA: number,
+    scoreB: number,
+    teamA: string,
+    teamB: string,
+    gameNumber: number
+  ) => {
+    try {
+      if (!Capacitor.isNativePlatform()) return;
+      const perm = await LocalNotifications.checkPermissions();
+      if (perm.display !== 'granted') return;
+
+      await LocalNotifications.schedule({
+        notifications: [
+          {
+            id: 90001,
+            title: `🏸 Live • Game ${gameNumber}`,
+            body: `${teamA} ${scoreA} – ${scoreB} ${teamB}`,
+            ongoing: true,
+            autoCancel: false,
+            schedule: { at: new Date(Date.now() + 100) },
+          },
+        ],
+      });
+    } catch {
+      // Ignore gracefully
+    }
+  },
+
+  clearLiveMatchNotification: async () => {
+    try {
+      if (!Capacitor.isNativePlatform()) return;
+      await LocalNotifications.cancel({ notifications: [{ id: 90001 }] });
+    } catch {
+      // Ignore
+    }
+  },
 };

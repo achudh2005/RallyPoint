@@ -19,8 +19,9 @@ import type {
   PlayerStats,
   TeamStats,
 } from '@rallypoint/ranking';
-import { Filter, ChevronRight, Download } from 'lucide-react';
+import { Filter, ChevronRight, Download, BarChart3 } from 'lucide-react';
 import { exportRankingsCSV } from '../../analytics/exportUtils.js';
+import { ProAnalyticsSheet } from '../analytics/ProAnalyticsSheet.js';
 
 const CATEGORY_CHIPS: { id: RankingCategory; label: string }[] = [
   { id: 'OVERALL', label: 'Top Players' },
@@ -51,6 +52,7 @@ export const AppleRankingsScreen: React.FC = () => {
 
   const [viewType, setViewType] = useState<'players' | 'teams'>('players');
   const [showFilterSheet, setShowFilterSheet] = useState(false);
+  const [showProAnalytics, setShowProAnalytics] = useState(false);
   const [selectedPlayer, setSelectedPlayer] = useState<PlayerProfileData | null>(null);
   const [dropsSubFilter, setDropsSubFilter] = useState<'ALL' | 'UNFORCED' | 'FORCED'>('ALL');
 
@@ -97,6 +99,17 @@ export const AppleRankingsScreen: React.FC = () => {
       <div className="px-4 mb-2 flex items-center justify-between">
         <LargeTitle>Rankings</LargeTitle>
         <div className="flex items-center gap-1">
+          <button
+            aria-label="Pro Analytics & Wrapped"
+            onClick={() => {
+              Haptics.selection();
+              setShowProAnalytics(true);
+            }}
+            className="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 active:scale-95 transition-all text-emerald-500"
+            title="Pro Analytics & Season Wrapped"
+          >
+            <BarChart3 className="w-5 h-5" />
+          </button>
           <button
             aria-label="Export Rankings CSV"
             onClick={() => {
@@ -470,6 +483,12 @@ export const AppleRankingsScreen: React.FC = () => {
         player={selectedPlayer}
         isOpen={!!selectedPlayer}
         onClose={() => setSelectedPlayer(null)}
+      />
+
+      {/* Pro Analytics & Season Wrapped Sheet (Phase 5) */}
+      <ProAnalyticsSheet
+        isOpen={showProAnalytics}
+        onClose={() => setShowProAnalytics(false)}
       />
     </div>
   );

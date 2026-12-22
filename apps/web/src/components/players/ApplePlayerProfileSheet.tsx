@@ -10,11 +10,14 @@ import {
   Haptics,
 } from '@rallypoint/ui';
 import { useRankingStore } from '../../store/rankingStore.js';
+import { usePlayerIdentityStore, type AvatarFrameStyle } from '../../store/playerIdentityStore.js';
 import {
   Trophy,
   ChevronDown,
   ChevronUp,
   Activity,
+  QrCode,
+  Volume2,
 } from 'lucide-react';
 import {
   ResponsiveContainer,
@@ -65,9 +68,13 @@ export const ApplePlayerProfileSheet: React.FC<ApplePlayerProfileSheetProps> = (
   onClose,
 }) => {
   const { matches } = useRankingStore();
+  const { getExtras, updateExtras } = usePlayerIdentityStore();
   const [showMoreStats, setShowMoreStats] = useState(false);
+  const [showIdentityCard, setShowIdentityCard] = useState(false);
 
   if (!player) return null;
+
+  const extras = getExtras(player.id);
 
   const winRate =
     player.totalMatches > 0
@@ -468,6 +475,179 @@ export const ApplePlayerProfileSheet: React.FC<ApplePlayerProfileSheetProps> = (
             </div>
           )}
         </div>
+
+        {/* Progressive Disclosure: Identity, Gear, Radar, Heatmap & QR (Features 42-59) */}
+        {extras && (
+          <div className="space-y-2">
+            <button
+              onClick={() => {
+                Haptics.selection();
+                setShowIdentityCard(!showIdentityCard);
+              }}
+              data-testid="toggle-identity-section"
+              className="w-full flex items-center justify-between p-3 rounded-xl bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 text-xs font-semibold text-neutral-600 dark:text-neutral-300 transition-colors"
+            >
+              <span>{showIdentityCard ? 'Hide Identity, Gear & Radar' : 'Identity, Gear, Radar & QR Card'}</span>
+              {showIdentityCard ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+            </button>
+
+            {showIdentityCard && (() => {
+              const ptsWon = player.pointsWon ?? player.totalPointsWon ?? 0;
+              const dropsTotal = player.drops ?? player.totalPointsConceded ?? 0;
+              const styleTag =
+                extras.playingStyle ||
+                (ptsWon > dropsTotal * 1.4 ? 'ATTACKER' : dropsTotal > ptsWon ? 'DEFENDER' : 'ALL_ROUNDER');
+              const levelTier =
+                player.totalMatches >= 30 && winRate >= 65
+                  ? 'Pro'
+                  : player.totalMatches >= 15
+                  ? 'Advanced'
+                  : player.totalMatches >= 5
+                  ? 'Club'
+                  : 'Beginner';
+
+              // 5-axis Skill Radar values (0-100)
+              const attack = Math.min(100, Math.max(25, 45 + ptsWon * 2));
+              const defense = Math.min(100, Math.max(25, 85 - dropsTotal * 2));
+              const net = Math.min(100, Math.max(30, 50 + (player.netContribution || 0) * 3));
+              const stamina = Math.min(100, Math.max(30, 40 + player.totalMatches * 4));
+              const consistency = Math.min(100, Math.max(30, Math.round(winRate || 50)));
+              const radarPts = [attack, defense, net, stamina, consistency].map((v, i) => {
+                const angle = (-Math.PI / 2) + (i * 2 * Math.PI) / 5;
+                const r = (v / 100) * 42;
+                return `${60 + r * Math.cos(angle)},${60 + r * Math.sin(angle)}`;
+              }).join(' ');
+
+              const matchGoalPct = Math.min(100, Math.round((player.totalMatches / Math.max(1, extras.goalTargetMatches)) * 100));
+
+              return (
+                <div className="p-3.5 rounded-2xl bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/10 space-y-3 text-xs">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center gap-1.5">
+                      <Badge variant="accent" size="sm">{levelTier} Tier</Badge>
+                      <Badge variant="neutral" size="sm">{styleTag.replace('_', ' ')}</Badge>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+                          window.speechSynthesis.speak(new SpeechSynthesisUtterance(extras.pronunciation || player.name));
+                        }
+                      }}
+                      className="flex items-center gap-1 px-2 py-1 rounded-full bg-white/10 text-[11px] font-semibold"
+                      title="Hear pronunciation"
+                    >
+                      <Volume2 className="w-3.5 h-3.5" />
+                      <span>Speak</span>
+                    </button>
+                  </div>
+
+                  {/* Skill Radar SVG & QR Card */}
+                  <div className="grid grid-cols-2 gap-3 items-center">
+                    <div className="flex flex-col items-center p-2 rounded-xl bg-white dark:bg-[#1C1C1E]">
+                      <svg width="120" height="120" viewBox="0 0 120 120" aria-label="Skill Radar Chart">
+                        <polygon points="60,18 100,47 85,94 35,94 20,47" fill="none" stroke="currentColor" strokeOpacity="0.15" />
+                        <polygon points={radarPts} fill="rgba(16,185,129,0.28)" stroke="#10B981" strokeWidth="2" />
+                      </svg>
+                      <span className="text-[10px] text-neutral-400">Skill Radar</span>
+                    </div>
+                    <div className="flex flex-col items-center p-2 rounded-xl bg-white dark:bg-[#1C1C1E]" data-testid="player-qr-card">
+                      <QrCode className="w-16 h-16 text-neutral-800 dark:text-neutral-200" />
+                      <span className="text-[10px] font-mono text-neutral-400 mt-1 truncate max-w-full">
+                        rallypoint://{player.id.slice(0, 10)}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Goals Tracker */}
+                  <div className="space-y-1">
+                    <div className="flex justify-between text-[11px]">
+                      <span>Season Match Goal ({player.totalMatches}/{extras.goalTargetMatches})</span>
+                      <span className="font-bold">{matchGoalPct}%</span>
+                    </div>
+                    <div className="h-2 rounded-full bg-black/10 dark:bg-white/10 overflow-hidden">
+                      <div className="h-full bg-emerald-500 transition-all" style={{ width: `${matchGoalPct}%` }} />
+                    </div>
+                  </div>
+
+                  {/* Play Calendar Heatmap (7x4 mini grid) */}
+                  <div className="space-y-1">
+                    <span className="text-[11px] font-semibold text-neutral-400">Recent Play Heatmap</span>
+                    <div className="grid grid-cols-14 gap-1">
+                      {Array.from({ length: 28 }).map((_, idx) => {
+                        const active = idx < playerMatches.length;
+                        return (
+                          <div
+                            key={idx}
+                            className={`w-3 h-3 rounded-[2px] ${active ? 'bg-emerald-500' : 'bg-black/10 dark:bg-white/10'}`}
+                          />
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Racket, Grip, Frame & Privacy */}
+                  <div className="grid grid-cols-2 gap-2">
+                    <label className="space-y-1">
+                      <span className="text-[10px] text-neutral-400">Racket</span>
+                      <input
+                        type="text"
+                        value={extras.racketModel}
+                        onChange={(e) => updateExtras(player.id, { racketModel: e.target.value })}
+                        className="w-full px-2 py-1 rounded-lg bg-white dark:bg-[#1C1C1E] text-xs"
+                      />
+                    </label>
+                    <label className="space-y-1">
+                      <span className="text-[10px] text-neutral-400">Tension (lbs)</span>
+                      <input
+                        type="number"
+                        value={extras.stringTensionLbs}
+                        onChange={(e) => updateExtras(player.id, { stringTensionLbs: Number(e.target.value) || 24 })}
+                        className="w-full px-2 py-1 rounded-lg bg-white dark:bg-[#1C1C1E] text-xs"
+                      />
+                    </label>
+                  </div>
+
+                  <div className="flex items-center justify-between">
+                    <span>Avatar Frame</span>
+                    <select
+                      value={extras.avatarFrame}
+                      onChange={(e) => updateExtras(player.id, { avatarFrame: e.target.value as AvatarFrameStyle })}
+                      className="px-2 py-1 rounded-lg bg-white dark:bg-[#1C1C1E] text-xs"
+                    >
+                      <option value="classic">Classic</option>
+                      <option value="gold">Gold</option>
+                      <option value="emerald">Emerald</option>
+                      <option value="neon">Neon</option>
+                      <option value="champion">Champion</option>
+                    </select>
+                  </div>
+
+                  <div className="flex items-center justify-between">
+                    <span>Public Profile</span>
+                    <input
+                      type="checkbox"
+                      checked={extras.isPublic}
+                      onChange={(e) => updateExtras(player.id, { isPublic: e.target.checked })}
+                      className="w-4 h-4 accent-emerald-500"
+                    />
+                  </div>
+
+                  <label className="block space-y-1">
+                    <span className="text-[10px] text-neutral-400">Private Opponent Notes</span>
+                    <textarea
+                      rows={2}
+                      value={extras.opponentNotes}
+                      onChange={(e) => updateExtras(player.id, { opponentNotes: e.target.value })}
+                      placeholder="Weak backhand, strong net..."
+                      className="w-full px-2 py-1.5 rounded-lg bg-white dark:bg-[#1C1C1E] text-xs"
+                    />
+                  </label>
+                </div>
+              );
+            })()}
+          </div>
+        )}
 
         {/* Bottom Action */}
         <Button

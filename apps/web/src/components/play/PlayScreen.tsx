@@ -10,8 +10,10 @@ import {
 } from '@rallypoint/ui';
 import { useMatchStore } from '../../store/matchStore.js';
 import { useRankingStore } from '../../store/rankingStore.js';
+import { useMatchTemplatesStore, type MatchTemplate } from '../../store/matchTemplatesStore.js';
 import { MatchSetupSheet } from './MatchSetupSheet.js';
-import { Play, Trophy, Clock, ChevronRight } from 'lucide-react';
+import { SpecialModesSheet } from './SpecialModesSheet.js';
+import { Play, Trophy, Clock, ChevronRight, Zap, Trash2, Gamepad2 } from 'lucide-react';
 
 export interface PlayScreenProps {
   onStartMatch: () => void;
@@ -20,8 +22,44 @@ export interface PlayScreenProps {
 
 export const PlayScreen: React.FC<PlayScreenProps> = ({ onStartMatch, onViewMatchDetails }) => {
   const [isSetupOpen, setIsSetupOpen] = useState(false);
+  const [isSpecialModesOpen, setIsSpecialModesOpen] = useState(false);
   const { matches: rankingMatches } = useRankingStore();
-  const { match } = useMatchStore();
+  const { match, startMatch } = useMatchStore();
+  const { templates, deleteTemplate } = useMatchTemplatesStore();
+
+  const handleLaunchTemplate = async (tpl: MatchTemplate) => {
+    const isDoubles = tpl.mode === 'doubles';
+    const sideAName = isDoubles
+      ? `${tpl.playerNames[0] || 'A1'} & ${tpl.playerNames[1] || 'A2'}`
+      : tpl.playerNames[0] || 'Side A';
+    const sideBName = isDoubles
+      ? `${tpl.playerNames[2] || 'B1'} & ${tpl.playerNames[3] || 'B2'}`
+      : tpl.playerNames[1] || 'Side B';
+    await startMatch({
+      id: `m-${Date.now()}`,
+      mode: tpl.mode,
+      scoringFormat: tpl.scoringFormat,
+      bestOf: tpl.bestOf,
+      pointsToWinGame: tpl.scoringFormat.includes('11') ? 11 : tpl.scoringFormat.includes('15') ? 15 : 21,
+      tiebreakCap: 30,
+      shutout: tpl.shutout,
+      sideA: {
+        id: 'sa',
+        name: sideAName,
+        playerIds: isDoubles ? tpl.playerIds.slice(0, 2) : [tpl.playerIds[0] || 'p1'],
+        playerNames: isDoubles ? tpl.playerNames.slice(0, 2) : [tpl.playerNames[0] || sideAName],
+      },
+      sideB: {
+        id: 'sb',
+        name: sideBName,
+        playerIds: isDoubles ? tpl.playerIds.slice(2, 4) : [tpl.playerIds[1] || 'p2'],
+        playerNames: isDoubles ? tpl.playerNames.slice(2, 4) : [tpl.playerNames[1] || sideBName],
+      },
+      initialServerSide: 'A',
+      initialServerPlayerId: tpl.playerIds[0] || 'p1',
+    });
+    onStartMatch();
+  };
 
   const recentMatches = rankingMatches.slice(-5).reverse();
 
@@ -54,7 +92,7 @@ export const PlayScreen: React.FC<PlayScreenProps> = ({ onStartMatch, onViewMatc
                 Score singles or doubles in one tap. Instant rules, side-outs, and live stats.
               </p>
             </div>
-            <div className="pt-2">
+            <div className="pt-2 flex gap-2">
               <Button
                 variant="glass"
                 size="lg"
@@ -65,6 +103,16 @@ export const PlayScreen: React.FC<PlayScreenProps> = ({ onStartMatch, onViewMatc
                 aria-label="Start Match"
               >
                 Start Match
+              </Button>
+              <Button
+                variant="glass"
+                size="lg"
+                onClick={() => setIsSpecialModesOpen(true)}
+                className="bg-white/20 text-white hover:bg-white/30 font-bold shrink-0 px-4"
+                aria-label="Special Modes"
+                title="King of Court, Ladder, Cutthroat, Practice, Team Tie"
+              >
+                <Gamepad2 className="w-5 h-5" />
               </Button>
             </div>
           </div>
@@ -94,6 +142,41 @@ export const PlayScreen: React.FC<PlayScreenProps> = ({ onStartMatch, onViewMatc
         </div>
       )}
 
+      {/* Quick Match Templates (Feature 19) */}
+      {templates.length > 0 && (
+        <div className="mt-3">
+          <GroupedList>
+            <GroupedSection header="Quick Match Templates">
+              {templates.map((tpl) => (
+                <GroupedRow
+                  key={tpl.id}
+                  title={tpl.name}
+                  subtitle={`${tpl.mode === 'doubles' ? 'Doubles' : 'Singles'} • ${tpl.scoringFormat.replace(/_/g, ' ')} • Best of ${tpl.bestOf}`}
+                  leading={<Zap className="w-4 h-4 text-amber-500" />}
+                  trailing={
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          deleteTemplate(tpl.id);
+                        }}
+                        aria-label={`Delete ${tpl.name}`}
+                        className="p-1.5 rounded-full hover:bg-rose-500/10 text-neutral-400 hover:text-rose-500"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                      <Badge variant="success" size="sm">Play</Badge>
+                    </div>
+                  }
+                  onClick={() => handleLaunchTemplate(tpl)}
+                />
+              ))}
+            </GroupedSection>
+          </GroupedList>
+        </div>
+      )}
+
       {/* Recent Matches Grouped List */}
       <div className="mt-4">
         {recentMatches.length === 0 ? (
@@ -113,11 +196,11 @@ export const PlayScreen: React.FC<PlayScreenProps> = ({ onStartMatch, onViewMatc
               {recentMatches.map((m) => {
                 const sideAPlayers = m.participants
                   .filter((p) => p.side === 'A')
-                  .map((p) => p.playerId.replace('cp-', ''))
+                  .map((p) => p.displayName || p.playerId.replace('cp-', ''))
                   .join(' & ');
                 const sideBPlayers = m.participants
                   .filter((p) => p.side === 'B')
-                  .map((p) => p.playerId.replace('cp-', ''))
+                  .map((p) => p.displayName || p.playerId.replace('cp-', ''))
                   .join(' & ');
 
                 const scoresText =
@@ -153,6 +236,12 @@ export const PlayScreen: React.FC<PlayScreenProps> = ({ onStartMatch, onViewMatc
         isOpen={isSetupOpen}
         onClose={() => setIsSetupOpen(false)}
         onMatchStarted={onStartMatch}
+      />
+
+      {/* Special Game Modes Sheet (Features 28-32, 39) */}
+      <SpecialModesSheet
+        isOpen={isSpecialModesOpen}
+        onClose={() => setIsSpecialModesOpen(false)}
       />
     </div>
   );

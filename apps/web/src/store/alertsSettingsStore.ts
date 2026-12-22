@@ -27,6 +27,7 @@ const safeStorage: StateStorage = {
 };
 
 export type CelebrationIntensity = 'full' | 'reduced' | 'off';
+export type ScoreboardTheme = 'bwf' | 'neon' | 'minimal' | 'broadcast';
 
 export interface AlertsSettingsState {
   streakAlertsEnabled: boolean;
@@ -40,6 +41,8 @@ export interface AlertsSettingsState {
   celebrationIntensity: CelebrationIntensity;
   celebrationSound: boolean;
   celebrationHaptics: boolean;
+  scoreboardTheme: ScoreboardTheme;
+  lockScreenScoreEnabled: boolean;
   lastShutoutConfig: ShutoutConfig;
   language: 'en' | 'ml';
   pointThresholds: number[];
@@ -58,6 +61,8 @@ export interface AlertsSettingsState {
   setCelebrationIntensity: (val: CelebrationIntensity) => void;
   setCelebrationSound: (val: boolean) => void;
   setCelebrationHaptics: (val: boolean) => void;
+  setScoreboardTheme: (theme: ScoreboardTheme) => void;
+  setLockScreenScoreEnabled: (val: boolean) => void;
   setLastShutoutConfig: (cfg: ShutoutConfig) => void;
   setLanguage: (lang: 'en' | 'ml') => void;
   toStreakConfig: () => StreakAlertsConfig;
@@ -77,6 +82,8 @@ export const useAlertsSettingsStore = create<AlertsSettingsState>()(
       celebrationIntensity: 'full',
       celebrationSound: true,
       celebrationHaptics: true,
+      scoreboardTheme: 'bwf',
+      lockScreenScoreEnabled: true,
       lastShutoutConfig: {
         enabled: false,
         target: 7,
@@ -99,6 +106,8 @@ export const useAlertsSettingsStore = create<AlertsSettingsState>()(
       setCelebrationIntensity: (val) => set({ celebrationIntensity: val }),
       setCelebrationSound: (val) => set({ celebrationSound: val }),
       setCelebrationHaptics: (val) => set({ celebrationHaptics: val }),
+      setScoreboardTheme: (theme) => set({ scoreboardTheme: theme }),
+      setLockScreenScoreEnabled: (val) => set({ lockScreenScoreEnabled: val }),
       setLastShutoutConfig: (cfg) => set({ lastShutoutConfig: cfg }),
       setLanguage: (lang) => set({ language: lang }),
 

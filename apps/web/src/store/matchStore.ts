@@ -59,6 +59,24 @@ export interface PendingShutoutCelebration {
   isMatchWin: boolean;
 }
 
+export interface MatchIncident {
+  id: string;
+  type: 'LET' | 'SERVICE_FAULT' | 'FOOT_FAULT' | 'NET_FAULT' | 'CHALLENGE';
+  side: 'A' | 'B';
+  reason?: string;
+  outcome?: 'OVERTURNED' | 'UPHELD';
+  timestamp: number;
+  gameNumber: number;
+  scoreA: number;
+  scoreB: number;
+}
+
+export interface RedoActionItem {
+  playerId: string;
+  action: 'POINT' | 'DROP';
+  options?: PlayerActionOptions;
+}
+
 interface MatchStore {
   match: MatchState | null;
   events: MatchEvent[];
@@ -85,6 +103,14 @@ interface MatchStore {
   pendingShutoutCelebration: PendingShutoutCelebration | null;
   playedCelebrationIds: string[];
 
+  // Phase 1 extensions: Redo timeline, Rally shot counter, Referee mode & Incidents/Challenges
+  redoStack: RedoActionItem[];
+  rallyShots: number;
+  matchIncidents: MatchIncident[];
+  challengesRemainingA: number;
+  challengesRemainingB: number;
+  refereeMode: boolean;
+
   // Actions
   dismissShutoutCelebration: () => void;
   updateShutoutConfig: (shutout: ShutoutConfig) => void;
@@ -98,6 +124,18 @@ interface MatchStore {
   ) => Promise<void>;
   recordUnattributedPoint: (side: Side) => Promise<void>;
   undoAction: () => Promise<string | null>;
+  redoAction: () => Promise<boolean>;
+  incrementRallyShot: () => void;
+  resetRallyShots: () => void;
+  recordIncident: (
+    incident: Omit<MatchIncident, 'id' | 'timestamp' | 'gameNumber' | 'scoreA' | 'scoreB'>
+  ) => void;
+  resolveChallenge: (
+    side: 'A' | 'B',
+    outcome: 'OVERTURNED' | 'UPHELD',
+    reason?: string
+  ) => Promise<void>;
+  toggleRefereeMode: () => void;
   editAction: (
     eventId: string,
     updates: { playerId?: string; action?: 'POINT' | 'DROP' }
@@ -245,7 +283,47 @@ export const useMatchStore = create<MatchStore>((set, get) => ({
   playerActionButtonLayout: 'comfortable',
   pendingShutoutCelebration: null,
   playedCelebrationIds: [],
+  redoStack: [],
+  rallyShots: 0,
+  matchIncidents: [],
+  challengesRemainingA: 2,
+  challengesRemainingB: 2,
+  refereeMode: false,
   dismissShutoutCelebration: () => set({ pendingShutoutCelebration: null }),
+  incrementRallyShot: () => set((s) => ({ rallyShots: s.rallyShots + 1 })),
+  resetRallyShots: () => set({ rallyShots: 0 }),
+  toggleRefereeMode: () => set((s) => ({ refereeMode: !s.refereeMode })),
+  recordIncident: (incident) => {
+    const { match, matchIncidents } = get();
+    const item: MatchIncident = {
+      ...incident,
+      id: `inc-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      timestamp: Date.now(),
+      gameNumber: match?.currentGameNumber || 1,
+      scoreA: match?.currentScoreA || 0,
+      scoreB: match?.currentScoreB || 0,
+    };
+    set({ matchIncidents: [item, ...matchIncidents] });
+  },
+  resolveChallenge: async (side, outcome, reason) => {
+    const { challengesRemainingA, challengesRemainingB, recordIncident, undoAction } = get();
+    if (side === 'A' && challengesRemainingA <= 0) return;
+    if (side === 'B' && challengesRemainingB <= 0) return;
+
+    recordIncident({
+      type: 'CHALLENGE',
+      side,
+      outcome,
+      reason: reason || (outcome === 'OVERTURNED' ? 'Call overturned' : 'Call upheld'),
+    });
+
+    if (outcome === 'UPHELD') {
+      if (side === 'A') set({ challengesRemainingA: Math.max(0, challengesRemainingA - 1) });
+      else set({ challengesRemainingB: Math.max(0, challengesRemainingB - 1) });
+    } else if (outcome === 'OVERTURNED') {
+      await undoAction();
+    }
+  },
   finalizeMatchToRankings: () => {
     const { match, events, scoringFormat, scoringRulesState } = get();
     if (!match || match.status !== 'COMPLETED') return;
@@ -515,6 +593,8 @@ export const useMatchStore = create<MatchStore>((set, get) => ({
       announcement,
       pendingShutoutCelebration: nextCelebration,
       playedCelebrationIds: nextPlayedIds,
+      redoStack: [],
+      rallyShots: 0,
     });
 
     if (nextEngineState.status === 'COMPLETED') {
@@ -580,14 +660,31 @@ export const useMatchStore = create<MatchStore>((set, get) => ({
       const nextEvents = [...(undoRes.state.events as any)];
       const announcement = `Undone. Score: ${generateAriaAnnouncement(nextEngineState)}`;
 
-      set({
+      const redoItem: RedoActionItem | null =
+        undoRes.undoneEvent && undoRes.undoneEvent.type === 'PLAYER_ACTION'
+          ? {
+              playerId: (undoRes.undoneEvent as PlayerActionEvent).playerId,
+              action: (undoRes.undoneEvent as PlayerActionEvent).action,
+              options: {
+                attributedPointPlayerId: (undoRes.undoneEvent as PlayerActionEvent).attributedPointPlayerId,
+                attributedDropPlayerIds: (undoRes.undoneEvent as PlayerActionEvent).attributedDropPlayerIds,
+                isBothFault: (undoRes.undoneEvent as PlayerActionEvent).isBothFault,
+                note: (undoRes.undoneEvent as PlayerActionEvent).note,
+                shotType: (undoRes.undoneEvent as PlayerActionEvent).shotType,
+                rallyEndResult: (undoRes.undoneEvent as PlayerActionEvent).rallyEndResult,
+              },
+            }
+          : null;
+
+      set((s) => ({
         scoringRulesState: undoRes.state,
         pendingSettingChoice: undoRes.state.pendingSettingChoice,
         match: nextEngineState,
         events: nextEvents,
         announcement,
         pendingShutoutCelebration: null,
-      });
+        redoStack: redoItem ? [...s.redoStack, redoItem] : s.redoStack,
+      }));
 
       await db.matches.put({
         id: match.config.id,
@@ -616,6 +713,16 @@ export const useMatchStore = create<MatchStore>((set, get) => ({
       await get().undo();
       return 'Action undone';
     }
+  },
+
+  redoAction: async (): Promise<boolean> => {
+    const { redoStack } = get();
+    if (redoStack.length === 0) return false;
+    const item = redoStack[redoStack.length - 1]!;
+    const remaining = redoStack.slice(0, -1);
+    await get().recordPlayerAction(item.playerId, item.action, item.options);
+    set({ redoStack: remaining });
+    return true;
   },
 
   editAction: async (
@@ -894,5 +1001,11 @@ export const useMatchStore = create<MatchStore>((set, get) => ({
       events: [],
       pendingPointSide: null,
       announcement: '',
+      redoStack: [],
+      rallyShots: 0,
+      matchIncidents: [],
+      challengesRemainingA: 2,
+      challengesRemainingB: 2,
+      refereeMode: false,
     }),
 }));
