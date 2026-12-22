@@ -34,6 +34,7 @@ import { startVoiceListener, isVoiceRecognitionSupported } from '../../mobile/vo
 import { watchCompanion } from '../../mobile/watchBridge.js';
 import { useFeatureFlagsStore } from '../../store/featureFlagsStore.js';
 import { PlayerCard } from './PlayerCard.js';
+import { ServiceCourtMiniDiagram } from './ServiceCourtMiniDiagram.js';
 import { QuickEditSheet } from './QuickEditSheet.js';
 import { PlayerDetailSheet } from './PlayerDetailSheet.js';
 import { computeStreaks, type StreakMilestoneAlert, type StreakAlertsConfig } from '@rallypoint/scoring-rules';
@@ -868,6 +869,16 @@ export const AppleScoringScreen: React.FC = () => {
           </div>
         );
       })()}
+
+      {/* Service Court Mini-Diagram (Feature 3/10) */}
+      {!isCompleted && (
+        <ServiceCourtMiniDiagram
+          serverSide={serveState?.serverSide || 'A'}
+          serverScore={(serveState?.serverSide || 'A') === 'A' ? currentScoreA : currentScoreB}
+          sideAName={config.sideA.name}
+          sideBName={config.sideB.name}
+        />
+      )}
 
       {/* Main Scoring Arena */}
       <main className="flex-1 flex flex-col landscape:flex-row overflow-hidden relative">
