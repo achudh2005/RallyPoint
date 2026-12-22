@@ -21,6 +21,7 @@ import { FutureEcosystemSheet } from './FutureEcosystemSheet.js';
 import { ClubProfileDashboardSheet } from '../club/ClubProfileDashboardSheet.js';
 import { ClubMatchmakingSheet } from '../club/ClubMatchmakingSheet.js';
 import { ShuttleSplitterSheet } from '../club/ShuttleSplitterSheet.js';
+import { CourtRotationSheet } from '../club/CourtRotationSheet.js';
 import { Sparkles, Camera, Cpu, Dumbbell, Heart, Search, Sliders, Trophy, Award, Tv, BookOpen, Bell, Shield, Users, Box, Activity, Compass } from 'lucide-react';
 
 export interface FeatureHubSheetProps {
@@ -32,7 +33,7 @@ export const FeatureHubSheet: React.FC<FeatureHubSheetProps> = ({ isOpen, onClos
   const [searchQuery, setSearchQuery] = useState('');
   const [showFlags, setShowFlags] = useState(false);
   const [activeSubSheet, setActiveSubSheet] = useState<
-    null | 'ai' | 'vision' | 'sensors' | 'training' | 'health' | 'community' | 'social' | 'broadcast' | 'gear' | 'notifications' | 'security' | 'admin' | 'futuristic' | 'futurePerf' | 'futureArena' | 'futureEco' | 'clubProfile' | 'clubMatchmaking' | 'shuttleSplitter'
+    null | 'ai' | 'vision' | 'sensors' | 'training' | 'health' | 'community' | 'social' | 'broadcast' | 'gear' | 'notifications' | 'security' | 'admin' | 'futuristic' | 'futurePerf' | 'futureArena' | 'futureEco' | 'clubProfile' | 'clubMatchmaking' | 'shuttleSplitter' | 'courtRotation'
   >(null);
   const { isFeatureEnabled, toggleFeature, beginnerMode, setBeginnerMode } = useFeatureFlagsStore();
 
@@ -105,6 +106,13 @@ export const FeatureHubSheet: React.FC<FeatureHubSheetProps> = ({ isOpen, onClos
                     leading={<Trophy className="w-5 h-5 text-amber-500" />}
                     showChevron
                     onClick={() => setActiveSubSheet('shuttleSplitter')}
+                  />
+                  <GroupedRow
+                    title="Court Rotation & Wait-Time Queue"
+                    subtitle="Assign next 4 players across Court 1–3 fairly"
+                    leading={<Compass className="w-5 h-5 text-emerald-500" />}
+                    showChevron
+                    onClick={() => setActiveSubSheet('courtRotation')}
                   />
                 </GroupedSection>
 
@@ -304,6 +312,7 @@ export const FeatureHubSheet: React.FC<FeatureHubSheetProps> = ({ isOpen, onClos
       <ClubProfileDashboardSheet isOpen={activeSubSheet === 'clubProfile'} onClose={() => setActiveSubSheet(null)} />
       <ClubMatchmakingSheet isOpen={activeSubSheet === 'clubMatchmaking'} onClose={() => setActiveSubSheet(null)} />
       <ShuttleSplitterSheet isOpen={activeSubSheet === 'shuttleSplitter'} onClose={() => setActiveSubSheet(null)} />
+      <CourtRotationSheet isOpen={activeSubSheet === 'courtRotation'} onClose={() => setActiveSubSheet(null)} />
     </>
   );
 };
