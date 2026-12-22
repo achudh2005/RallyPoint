@@ -23,6 +23,7 @@ import { ClubMatchmakingSheet } from '../club/ClubMatchmakingSheet.js';
 import { ShuttleSplitterSheet } from '../club/ShuttleSplitterSheet.js';
 import { CourtRotationSheet } from '../club/CourtRotationSheet.js';
 import { AttendanceCheckInSheet } from '../club/AttendanceCheckInSheet.js';
+import { PairSynergySheet } from '../club/PairSynergySheet.js';
 import { Sparkles, Camera, Cpu, Dumbbell, Heart, Search, Sliders, Trophy, Award, Tv, BookOpen, Bell, Shield, Users, Box, Activity, Compass } from 'lucide-react';
 
 export interface FeatureHubSheetProps {
@@ -34,7 +35,7 @@ export const FeatureHubSheet: React.FC<FeatureHubSheetProps> = ({ isOpen, onClos
   const [searchQuery, setSearchQuery] = useState('');
   const [showFlags, setShowFlags] = useState(false);
   const [activeSubSheet, setActiveSubSheet] = useState<
-    null | 'ai' | 'vision' | 'sensors' | 'training' | 'health' | 'community' | 'social' | 'broadcast' | 'gear' | 'notifications' | 'security' | 'admin' | 'futuristic' | 'futurePerf' | 'futureArena' | 'futureEco' | 'clubProfile' | 'clubMatchmaking' | 'shuttleSplitter' | 'courtRotation' | 'attendance'
+    null | 'ai' | 'vision' | 'sensors' | 'training' | 'health' | 'community' | 'social' | 'broadcast' | 'gear' | 'notifications' | 'security' | 'admin' | 'futuristic' | 'futurePerf' | 'futureArena' | 'futureEco' | 'clubProfile' | 'clubMatchmaking' | 'shuttleSplitter' | 'courtRotation' | 'attendance' | 'pairSynergy'
   >(null);
   const { isFeatureEnabled, toggleFeature, beginnerMode, setBeginnerMode } = useFeatureFlagsStore();
 
@@ -121,6 +122,13 @@ export const FeatureHubSheet: React.FC<FeatureHubSheetProps> = ({ isOpen, onClos
                     leading={<Users className="w-5 h-5 text-indigo-500" />}
                     showChevron
                     onClick={() => setActiveSubSheet('attendance')}
+                  />
+                  <GroupedRow
+                    title="Doubles Pair Synergy Recommender"
+                    subtitle="Fair 2v2 splits & historical pair win rates"
+                    leading={<Sparkles className="w-5 h-5 text-emerald-500" />}
+                    showChevron
+                    onClick={() => setActiveSubSheet('pairSynergy')}
                   />
                 </GroupedSection>
 
@@ -322,6 +330,7 @@ export const FeatureHubSheet: React.FC<FeatureHubSheetProps> = ({ isOpen, onClos
       <ShuttleSplitterSheet isOpen={activeSubSheet === 'shuttleSplitter'} onClose={() => setActiveSubSheet(null)} />
       <CourtRotationSheet isOpen={activeSubSheet === 'courtRotation'} onClose={() => setActiveSubSheet(null)} />
       <AttendanceCheckInSheet isOpen={activeSubSheet === 'attendance'} onClose={() => setActiveSubSheet(null)} />
+      <PairSynergySheet isOpen={activeSubSheet === 'pairSynergy'} onClose={() => setActiveSubSheet(null)} />
     </>
   );
 };
