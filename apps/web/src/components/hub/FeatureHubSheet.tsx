@@ -18,6 +18,8 @@ import { FuturisticLabSheet } from './FuturisticLabSheet.js';
 import { FuturePerformanceLabSheet } from './FuturePerformanceLabSheet.js';
 import { FutureArenaAcademySheet } from './FutureArenaAcademySheet.js';
 import { FutureEcosystemSheet } from './FutureEcosystemSheet.js';
+import { ClubProfileDashboardSheet } from '../club/ClubProfileDashboardSheet.js';
+import { ClubMatchmakingSheet } from '../club/ClubMatchmakingSheet.js';
 import { Sparkles, Camera, Cpu, Dumbbell, Heart, Search, Sliders, Trophy, Award, Tv, BookOpen, Bell, Shield, Users, Box, Activity, Compass } from 'lucide-react';
 
 export interface FeatureHubSheetProps {
@@ -29,7 +31,7 @@ export const FeatureHubSheet: React.FC<FeatureHubSheetProps> = ({ isOpen, onClos
   const [searchQuery, setSearchQuery] = useState('');
   const [showFlags, setShowFlags] = useState(false);
   const [activeSubSheet, setActiveSubSheet] = useState<
-    null | 'ai' | 'vision' | 'sensors' | 'training' | 'health' | 'community' | 'social' | 'broadcast' | 'gear' | 'notifications' | 'security' | 'admin' | 'futuristic' | 'futurePerf' | 'futureArena' | 'futureEco'
+    null | 'ai' | 'vision' | 'sensors' | 'training' | 'health' | 'community' | 'social' | 'broadcast' | 'gear' | 'notifications' | 'security' | 'admin' | 'futuristic' | 'futurePerf' | 'futureArena' | 'futureEco' | 'clubProfile' | 'clubMatchmaking'
   >(null);
   const { isFeatureEnabled, toggleFeature, beginnerMode, setBeginnerMode } = useFeatureFlagsStore();
 
@@ -81,6 +83,23 @@ export const FeatureHubSheet: React.FC<FeatureHubSheetProps> = ({ isOpen, onClos
           ) : (
             <>
               <GroupedList>
+                <GroupedSection header="Our Club Facility (Phase 1: 1–99)">
+                  <GroupedRow
+                    title="Club Player Dashboard & Gear (1–50)"
+                    subtitle="Skill level, style, rackets, goals, journal, privacy & QR"
+                    leading={<Users className="w-5 h-5 text-emerald-500" />}
+                    showChevron
+                    onClick={() => setActiveSubSheet('clubProfile')}
+                  />
+                  <GroupedRow
+                    title="Club Matchmaking & Invites (51–99)"
+                    subtitle="Partner finder, compatibility, queue, invites & rooms"
+                    leading={<Sparkles className="w-5 h-5 text-blue-500" />}
+                    showChevron
+                    onClick={() => setActiveSubSheet('clubMatchmaking')}
+                  />
+                </GroupedSection>
+
                 <GroupedSection header="Intelligence, Labs & Training (Phases 6–10)">
                   <GroupedRow
                     title="AI Coach & Tactical Intelligence"
@@ -274,6 +293,8 @@ export const FeatureHubSheet: React.FC<FeatureHubSheetProps> = ({ isOpen, onClos
       <FuturePerformanceLabSheet isOpen={activeSubSheet === 'futurePerf'} onClose={() => setActiveSubSheet(null)} />
       <FutureArenaAcademySheet isOpen={activeSubSheet === 'futureArena'} onClose={() => setActiveSubSheet(null)} />
       <FutureEcosystemSheet isOpen={activeSubSheet === 'futureEco'} onClose={() => setActiveSubSheet(null)} />
+      <ClubProfileDashboardSheet isOpen={activeSubSheet === 'clubProfile'} onClose={() => setActiveSubSheet(null)} />
+      <ClubMatchmakingSheet isOpen={activeSubSheet === 'clubMatchmaking'} onClose={() => setActiveSubSheet(null)} />
     </>
   );
 };

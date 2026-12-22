@@ -63,8 +63,8 @@ interface CommunityHubState {
 }
 
 const DEFAULT_COURTS: CourtSlot[] = [
-  { id: 'c1', venueName: 'Smash Arena', courtName: 'Court 1 (Wooden)', timeSlot: '18:00 - 19:00', priceInr: 400, splitCount: 4, waitlistCount: 0, facilities: ['Parking', 'Showers', 'LED'] },
-  { id: 'c2', venueName: 'Shuttle Hub', courtName: 'Court 2 (Synthetic)', timeSlot: '19:00 - 20:00', priceInr: 360, splitCount: 4, waitlistCount: 1, facilities: ['Parking', 'Drinking Water'] },
+  { id: 'c1', venueName: 'Our Club Facility', courtName: 'Court 1 (Wooden)', timeSlot: '18:00 - 19:00', priceInr: 0, splitCount: 4, waitlistCount: 0, facilities: ['Club Member Access', 'LED Lighting'] },
+  { id: 'c2', venueName: 'Our Club Facility', courtName: 'Court 2 (Synthetic)', timeSlot: '19:00 - 20:00', priceInr: 0, splitCount: 4, waitlistCount: 0, facilities: ['Club Member Access', 'Drinking Water'] },
 ];
 
 export const useCommunityHubStore = create<CommunityHubState>()(
