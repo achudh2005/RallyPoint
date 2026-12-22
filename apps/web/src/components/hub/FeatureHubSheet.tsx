@@ -12,7 +12,10 @@ import { SocialRewardsSheet } from './SocialRewardsSheet.js';
 import { BroadcastHighlightsSheet } from './BroadcastHighlightsSheet.js';
 import { GearAcademySheet } from './GearAcademySheet.js';
 import { NotificationsCenterSheet } from './NotificationsCenterSheet.js';
-import { Sparkles, Camera, Cpu, Dumbbell, Heart, Search, Sliders, Trophy, Award, Tv, BookOpen, Bell } from 'lucide-react';
+import { SystemSyncSecuritySheet } from './SystemSyncSecuritySheet.js';
+import { AdminCoachSheet } from './AdminCoachSheet.js';
+import { FuturisticLabSheet } from './FuturisticLabSheet.js';
+import { Sparkles, Camera, Cpu, Dumbbell, Heart, Search, Sliders, Trophy, Award, Tv, BookOpen, Bell, Shield, Users, Box } from 'lucide-react';
 
 export interface FeatureHubSheetProps {
   isOpen: boolean;
@@ -23,7 +26,7 @@ export const FeatureHubSheet: React.FC<FeatureHubSheetProps> = ({ isOpen, onClos
   const [searchQuery, setSearchQuery] = useState('');
   const [showFlags, setShowFlags] = useState(false);
   const [activeSubSheet, setActiveSubSheet] = useState<
-    null | 'ai' | 'vision' | 'sensors' | 'training' | 'health' | 'community' | 'social' | 'broadcast' | 'gear' | 'notifications'
+    null | 'ai' | 'vision' | 'sensors' | 'training' | 'health' | 'community' | 'social' | 'broadcast' | 'gear' | 'notifications' | 'security' | 'admin' | 'futuristic'
   >(null);
   const { isFeatureEnabled, toggleFeature, beginnerMode, setBeginnerMode } = useFeatureFlagsStore();
 
@@ -156,6 +159,31 @@ export const FeatureHubSheet: React.FC<FeatureHubSheetProps> = ({ isOpen, onClos
                   />
                 </GroupedSection>
 
+                <GroupedSection header="System, Admin & Futuristic Labs (Phases 21–25)">
+                  <GroupedRow
+                    title="UX, Sync, Security & 2FA"
+                    subtitle="AMOLED, one-hand, wet-hands, biometric, recovery codes"
+                    leading={<Shield className="w-5 h-5 text-emerald-500" />}
+                    showChevron
+                    onClick={() => setActiveSubSheet('security')}
+                  />
+                  <GroupedRow
+                    title="Admin & Coach Organizer"
+                    subtitle="Student roster, attendance, fees, verification queue"
+                    leading={<Users className="w-5 h-5 text-blue-500" />}
+                    showChevron
+                    onClick={() => setActiveSubSheet('admin')}
+                  />
+                  <GroupedRow
+                    title="Futuristic AR, VR & Plugin Lab"
+                    subtitle="AR trajectory, digital twin, cross-sport, plugins"
+                    leading={<Box className="w-5 h-5 text-purple-500" />}
+                    trailing={<Badge variant="warning" size="sm">Experimental</Badge>}
+                    showChevron
+                    onClick={() => setActiveSubSheet('futuristic')}
+                  />
+                </GroupedSection>
+
                 <GroupedSection header="Feature Flags & Beginner Mode (437)">
                   <GroupedRow
                     title="Beginner Simple Mode"
@@ -212,6 +240,9 @@ export const FeatureHubSheet: React.FC<FeatureHubSheetProps> = ({ isOpen, onClos
       <BroadcastHighlightsSheet isOpen={activeSubSheet === 'broadcast'} onClose={() => setActiveSubSheet(null)} />
       <GearAcademySheet isOpen={activeSubSheet === 'gear'} onClose={() => setActiveSubSheet(null)} />
       <NotificationsCenterSheet isOpen={activeSubSheet === 'notifications'} onClose={() => setActiveSubSheet(null)} />
+      <SystemSyncSecuritySheet isOpen={activeSubSheet === 'security'} onClose={() => setActiveSubSheet(null)} />
+      <AdminCoachSheet isOpen={activeSubSheet === 'admin'} onClose={() => setActiveSubSheet(null)} />
+      <FuturisticLabSheet isOpen={activeSubSheet === 'futuristic'} onClose={() => setActiveSubSheet(null)} />
     </>
   );
 };
