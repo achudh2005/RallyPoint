@@ -104,106 +104,106 @@ Updated after each phase.
 | 98 | Custom Dashboard | Phase 5: Stats & Performance Analytics | DONE | Enhancement planned |
 | 99 | Player Comparison | Phase 5: Stats & Performance Analytics | DONE | Enhancement planned |
 | 100 | Data Export and API | Phase 5: Stats & Performance Analytics | EXISTS | Verified in Step 0 audit |
-| 101 | Live Tactical Suggestions | Phase 6: AI Coach & Tactical Intelligence | TODO | Planned |
+| 101 | Live Tactical Suggestions | Phase 6: AI Coach & Tactical Intelligence | DONE | Planned |
 | 102 | Win Probability Gauge | Phase 6: AI Coach & Tactical Intelligence | EXISTS | Verified in Step 0 audit |
-| 103 | Opponent Weakness Finder | Phase 6: AI Coach & Tactical Intelligence | TODO | Planned |
-| 104 | Post-Match AI Debrief | Phase 6: AI Coach & Tactical Intelligence | TODO | Planned |
-| 105 | Personalized Weekly Plan | Phase 6: AI Coach & Tactical Intelligence | TODO | Planned |
-| 106 | Shot Selection Advisor | Phase 6: AI Coach & Tactical Intelligence | TODO | Planned |
-| 107 | Doubles Formation Advisor | Phase 6: AI Coach & Tactical Intelligence | TODO | Planned |
-| 108 | Serve Strategy Optimizer | Phase 6: AI Coach & Tactical Intelligence | TODO | Planned |
-| 109 | Pattern Recognition | Phase 6: AI Coach & Tactical Intelligence | TODO | Planned |
-| 110 | Mental Pressure Coach | Phase 6: AI Coach & Tactical Intelligence | TODO | Planned |
-| 111 | Pre-Match Game Plan | Phase 6: AI Coach & Tactical Intelligence | TODO | Planned |
-| 112 | AI Chat Coach | Phase 6: AI Coach & Tactical Intelligence | TODO | Planned |
-| 113 | Voice Coach Earpiece | Phase 6: AI Coach & Tactical Intelligence | TODO | Planned |
-| 114 | Practice Recommendation Engine | Phase 6: AI Coach & Tactical Intelligence | TODO | Planned |
+| 103 | Opponent Weakness Finder | Phase 6: AI Coach & Tactical Intelligence | DONE | Planned |
+| 104 | Post-Match AI Debrief | Phase 6: AI Coach & Tactical Intelligence | DONE | Planned |
+| 105 | Personalized Weekly Plan | Phase 6: AI Coach & Tactical Intelligence | DONE | Planned |
+| 106 | Shot Selection Advisor | Phase 6: AI Coach & Tactical Intelligence | DONE | Planned |
+| 107 | Doubles Formation Advisor | Phase 6: AI Coach & Tactical Intelligence | DONE | Planned |
+| 108 | Serve Strategy Optimizer | Phase 6: AI Coach & Tactical Intelligence | DONE | Planned |
+| 109 | Pattern Recognition | Phase 6: AI Coach & Tactical Intelligence | DONE | Planned |
+| 110 | Mental Pressure Coach | Phase 6: AI Coach & Tactical Intelligence | DONE | Planned |
+| 111 | Pre-Match Game Plan | Phase 6: AI Coach & Tactical Intelligence | DONE | Planned |
+| 112 | AI Chat Coach | Phase 6: AI Coach & Tactical Intelligence | DONE | Planned |
+| 113 | Voice Coach Earpiece | Phase 6: AI Coach & Tactical Intelligence | DONE | Planned |
+| 114 | Practice Recommendation Engine | Phase 6: AI Coach & Tactical Intelligence | DONE | Planned |
 | 115 | Partner Pairing Suggestions | Phase 6: AI Coach & Tactical Intelligence | EXISTS | Verified in Step 0 audit |
 | 116 | Fair Team Balancer | Phase 6: AI Coach & Tactical Intelligence | EXISTS | Verified in Step 0 audit |
-| 117 | Upset Probability Alert | Phase 6: AI Coach & Tactical Intelligence | TODO | Planned |
-| 118 | Tilt Detector | Phase 6: AI Coach & Tactical Intelligence | TODO | Planned |
-| 119 | Skill Gap Analysis | Phase 6: AI Coach & Tactical Intelligence | TODO | Planned |
-| 120 | Explainable AI | Phase 6: AI Coach & Tactical Intelligence | TODO | Planned |
-| 121 | Auto Line Calling | Phase 7: Computer Vision & Video Analysis | TODO | Experimental |
-| 122 | Shuttle Tracking | Phase 7: Computer Vision & Video Analysis | TODO | Experimental |
-| 123 | Player Pose Tracking | Phase 7: Computer Vision & Video Analysis | TODO | Experimental |
-| 124 | Smash Biomechanics Analyzer | Phase 7: Computer Vision & Video Analysis | TODO | Experimental |
-| 125 | Footwork Analyzer | Phase 7: Computer Vision & Video Analysis | TODO | Experimental |
-| 126 | Smash Speed Estimation | Phase 7: Computer Vision & Video Analysis | TODO | Experimental |
-| 127 | Auto Point Detection | Phase 7: Computer Vision & Video Analysis | TODO | Experimental |
-| 128 | Auto Court Calibration | Phase 7: Computer Vision & Video Analysis | TODO | Experimental |
-| 129 | Rally Auto-Segmentation | Phase 7: Computer Vision & Video Analysis | TODO | Experimental |
-| 130 | Shot Classification | Phase 7: Computer Vision & Video Analysis | TODO | Experimental |
-| 131 | Court Coverage Heatmap | Phase 7: Computer Vision & Video Analysis | TODO | Experimental |
-| 132 | Frame-by-Frame Review | Phase 7: Computer Vision & Video Analysis | TODO | Experimental |
-| 133 | Pro Technique Comparison | Phase 7: Computer Vision & Video Analysis | TODO | Experimental |
-| 134 | Video Drawing Tools | Phase 7: Computer Vision & Video Analysis | TODO | Experimental |
-| 135 | Swing Path Trace | Phase 7: Computer Vision & Video Analysis | TODO | Experimental |
-| 136 | Multi-Camera WebRTC | Phase 7: Computer Vision & Video Analysis | TODO | Experimental |
-| 137 | Auto Camera Framing | Phase 7: Computer Vision & Video Analysis | TODO | Experimental |
-| 138 | Low-Light Enhancement | Phase 7: Computer Vision & Video Analysis | TODO | Experimental |
-| 139 | On-Device Processing | Phase 7: Computer Vision & Video Analysis | TODO | Experimental |
-| 140 | Video Event Timeline | Phase 7: Computer Vision & Video Analysis | TODO | Experimental |
-| 141 | Acoustic Hit Detection | Phase 8: Sensors, Wearables & Audio | TODO | Experimental |
-| 142 | Net Touch Detection | Phase 8: Sensors, Wearables & Audio | TODO | Experimental |
-| 143 | Smartwatch App | Phase 8: Sensors, Wearables & Audio | TODO | Experimental |
-| 144 | Heart-Rate Integration | Phase 8: Sensors, Wearables & Audio | TODO | Experimental |
-| 145 | Racket Sensor Support | Phase 8: Sensors, Wearables & Audio | TODO | Experimental |
-| 146 | Bluetooth Remote Clicker | Phase 8: Sensors, Wearables & Audio | TODO | Experimental |
-| 147 | Movement Tracking | Phase 8: Sensors, Wearables & Audio | TODO | Experimental |
-| 148 | Calories Estimator | Phase 8: Sensors, Wearables & Audio | TODO | Experimental |
-| 149 | Smart Light Score Colors | Phase 8: Sensors, Wearables & Audio | TODO | Experimental |
-| 150 | IoT Scoreboard Display | Phase 8: Sensors, Wearables & Audio | TODO | Experimental |
-| 151 | NFC Check-In Tag | Phase 8: Sensors, Wearables & Audio | TODO | Experimental |
-| 152 | Wireless Line-Call Buzzer | Phase 8: Sensors, Wearables & Audio | TODO | Experimental |
-| 153 | Ambient Noise Filtering | Phase 8: Sensors, Wearables & Audio | TODO | Experimental |
-| 154 | Sensor Calibration Wizard | Phase 8: Sensors, Wearables & Audio | TODO | Experimental |
-| 155 | Battery-Aware Sensor Mode | Phase 8: Sensors, Wearables & Audio | TODO | Experimental |
-| 156 | Wearable Haptic Alerts | Phase 8: Sensors, Wearables & Audio | TODO | Experimental |
-| 157 | GPS Court Auto-Detect | Phase 8: Sensors, Wearables & Audio | TODO | Experimental |
-| 158 | Smart Shuttle Counter | Phase 8: Sensors, Wearables & Audio | TODO | Experimental |
-| 159 | Phone Mount Guide | Phase 8: Sensors, Wearables & Audio | TODO | Experimental |
-| 160 | Sensor Data Export | Phase 8: Sensors, Wearables & Audio | TODO | Experimental |
-| 161 | Drill Library | Phase 9: Training & Drills | TODO | Planned |
-| 162 | Custom Drill Builder | Phase 9: Training & Drills | TODO | Planned |
-| 163 | Footwork Ladder Timer | Phase 9: Training & Drills | TODO | Planned |
-| 164 | Shadow Badminton Guide | Phase 9: Training & Drills | TODO | Planned |
-| 165 | Random Shot Caller | Phase 9: Training & Drills | TODO | Planned |
-| 166 | Interval Timer | Phase 9: Training & Drills | TODO | Planned |
-| 167 | Multi-Shuttle Feeding Plans | Phase 9: Training & Drills | TODO | Planned |
-| 168 | Drill Success Tracker | Phase 9: Training & Drills | TODO | Planned |
-| 169 | Progress Benchmarks | Phase 9: Training & Drills | TODO | Planned |
-| 170 | Unlockable Drill Levels | Phase 9: Training & Drills | TODO | Planned |
-| 171 | Wall Practice Mode | Phase 9: Training & Drills | TODO | Planned |
-| 172 | Partner Drill Matching | Phase 9: Training & Drills | TODO | Planned |
-| 173 | Warm-Up Generator | Phase 9: Training & Drills | TODO | Planned |
-| 174 | Cool-Down and Stretch Routine | Phase 9: Training & Drills | TODO | Planned |
-| 175 | Reaction Time Game | Phase 9: Training & Drills | TODO | Planned |
-| 176 | Target Accuracy Zones | Phase 9: Training & Drills | TODO | Planned |
-| 177 | Coach Homework | Phase 9: Training & Drills | TODO | Planned |
-| 178 | Training Streaks | Phase 9: Training & Drills | TODO | Planned |
-| 179 | Session Logger | Phase 9: Training & Drills | TODO | Planned |
-| 180 | Training Load Balance | Phase 9: Training & Drills | TODO | Planned |
-| 181 | Fitness Profile | Phase 10: Fitness, Health & Recovery | TODO | Planned |
-| 182 | Hydration Reminders | Phase 10: Fitness, Health & Recovery | TODO | Planned |
-| 183 | Injury Prevention Tips | Phase 10: Fitness, Health & Recovery | TODO | Planned |
-| 184 | Recovery Score | Phase 10: Fitness, Health & Recovery | TODO | Planned |
-| 185 | Sleep Integration | Phase 10: Fitness, Health & Recovery | TODO | Planned |
-| 186 | Match-Day Nutrition Tips | Phase 10: Fitness, Health & Recovery | TODO | Planned |
-| 187 | Strength Plan | Phase 10: Fitness, Health & Recovery | TODO | Planned |
-| 188 | Mobility Plan | Phase 10: Fitness, Health & Recovery | TODO | Planned |
-| 189 | Heat Warning | Phase 10: Fitness, Health & Recovery | TODO | Planned |
-| 190 | Rest-Day Recommendations | Phase 10: Fitness, Health & Recovery | TODO | Planned |
-| 191 | Fatigue Early Warning | Phase 10: Fitness, Health & Recovery | TODO | Planned |
-| 192 | Body Metrics Tracker | Phase 10: Fitness, Health & Recovery | TODO | Planned |
-| 193 | Jump Height Test | Phase 10: Fitness, Health & Recovery | TODO | Planned |
-| 194 | Agility Test Scores | Phase 10: Fitness, Health & Recovery | TODO | Planned |
-| 195 | Endurance Benchmark | Phase 10: Fitness, Health & Recovery | TODO | Planned |
-| 196 | Post-Match Stretch Prompt | Phase 10: Fitness, Health & Recovery | TODO | Planned |
-| 197 | Racket-Arm Load Tracker | Phase 10: Fitness, Health & Recovery | TODO | Planned |
-| 198 | Step Count Goals | Phase 10: Fitness, Health & Recovery | TODO | Planned |
-| 199 | Wellness Check-In | Phase 10: Fitness, Health & Recovery | TODO | Planned |
-| 200 | Health Data Controls | Phase 10: Fitness, Health & Recovery | TODO | Planned |
+| 117 | Upset Probability Alert | Phase 6: AI Coach & Tactical Intelligence | DONE | Planned |
+| 118 | Tilt Detector | Phase 6: AI Coach & Tactical Intelligence | DONE | Planned |
+| 119 | Skill Gap Analysis | Phase 6: AI Coach & Tactical Intelligence | DONE | Planned |
+| 120 | Explainable AI | Phase 6: AI Coach & Tactical Intelligence | DONE | Planned |
+| 121 | Auto Line Calling | Phase 7: Computer Vision & Video Analysis | DONE | Experimental |
+| 122 | Shuttle Tracking | Phase 7: Computer Vision & Video Analysis | DONE | Experimental |
+| 123 | Player Pose Tracking | Phase 7: Computer Vision & Video Analysis | DONE | Experimental |
+| 124 | Smash Biomechanics Analyzer | Phase 7: Computer Vision & Video Analysis | DONE | Experimental |
+| 125 | Footwork Analyzer | Phase 7: Computer Vision & Video Analysis | DONE | Experimental |
+| 126 | Smash Speed Estimation | Phase 7: Computer Vision & Video Analysis | DONE | Experimental |
+| 127 | Auto Point Detection | Phase 7: Computer Vision & Video Analysis | DONE | Experimental |
+| 128 | Auto Court Calibration | Phase 7: Computer Vision & Video Analysis | DONE | Experimental |
+| 129 | Rally Auto-Segmentation | Phase 7: Computer Vision & Video Analysis | DONE | Experimental |
+| 130 | Shot Classification | Phase 7: Computer Vision & Video Analysis | DONE | Experimental |
+| 131 | Court Coverage Heatmap | Phase 7: Computer Vision & Video Analysis | DONE | Experimental |
+| 132 | Frame-by-Frame Review | Phase 7: Computer Vision & Video Analysis | DONE | Experimental |
+| 133 | Pro Technique Comparison | Phase 7: Computer Vision & Video Analysis | DONE | Experimental |
+| 134 | Video Drawing Tools | Phase 7: Computer Vision & Video Analysis | DONE | Experimental |
+| 135 | Swing Path Trace | Phase 7: Computer Vision & Video Analysis | DONE | Experimental |
+| 136 | Multi-Camera WebRTC | Phase 7: Computer Vision & Video Analysis | DONE | Experimental |
+| 137 | Auto Camera Framing | Phase 7: Computer Vision & Video Analysis | DONE | Experimental |
+| 138 | Low-Light Enhancement | Phase 7: Computer Vision & Video Analysis | DONE | Experimental |
+| 139 | On-Device Processing | Phase 7: Computer Vision & Video Analysis | DONE | Experimental |
+| 140 | Video Event Timeline | Phase 7: Computer Vision & Video Analysis | DONE | Experimental |
+| 141 | Acoustic Hit Detection | Phase 8: Sensors, Wearables & Audio | DONE | Experimental |
+| 142 | Net Touch Detection | Phase 8: Sensors, Wearables & Audio | DONE | Experimental |
+| 143 | Smartwatch App | Phase 8: Sensors, Wearables & Audio | DONE | Experimental |
+| 144 | Heart-Rate Integration | Phase 8: Sensors, Wearables & Audio | DONE | Experimental |
+| 145 | Racket Sensor Support | Phase 8: Sensors, Wearables & Audio | DONE | Experimental |
+| 146 | Bluetooth Remote Clicker | Phase 8: Sensors, Wearables & Audio | DONE | Experimental |
+| 147 | Movement Tracking | Phase 8: Sensors, Wearables & Audio | DONE | Experimental |
+| 148 | Calories Estimator | Phase 8: Sensors, Wearables & Audio | DONE | Experimental |
+| 149 | Smart Light Score Colors | Phase 8: Sensors, Wearables & Audio | DONE | Experimental |
+| 150 | IoT Scoreboard Display | Phase 8: Sensors, Wearables & Audio | DONE | Experimental |
+| 151 | NFC Check-In Tag | Phase 8: Sensors, Wearables & Audio | DONE | Experimental |
+| 152 | Wireless Line-Call Buzzer | Phase 8: Sensors, Wearables & Audio | DONE | Experimental |
+| 153 | Ambient Noise Filtering | Phase 8: Sensors, Wearables & Audio | DONE | Experimental |
+| 154 | Sensor Calibration Wizard | Phase 8: Sensors, Wearables & Audio | DONE | Experimental |
+| 155 | Battery-Aware Sensor Mode | Phase 8: Sensors, Wearables & Audio | DONE | Experimental |
+| 156 | Wearable Haptic Alerts | Phase 8: Sensors, Wearables & Audio | DONE | Experimental |
+| 157 | GPS Court Auto-Detect | Phase 8: Sensors, Wearables & Audio | DONE | Experimental |
+| 158 | Smart Shuttle Counter | Phase 8: Sensors, Wearables & Audio | DONE | Experimental |
+| 159 | Phone Mount Guide | Phase 8: Sensors, Wearables & Audio | DONE | Experimental |
+| 160 | Sensor Data Export | Phase 8: Sensors, Wearables & Audio | DONE | Experimental |
+| 161 | Drill Library | Phase 9: Training & Drills | DONE | Planned |
+| 162 | Custom Drill Builder | Phase 9: Training & Drills | DONE | Planned |
+| 163 | Footwork Ladder Timer | Phase 9: Training & Drills | DONE | Planned |
+| 164 | Shadow Badminton Guide | Phase 9: Training & Drills | DONE | Planned |
+| 165 | Random Shot Caller | Phase 9: Training & Drills | DONE | Planned |
+| 166 | Interval Timer | Phase 9: Training & Drills | DONE | Planned |
+| 167 | Multi-Shuttle Feeding Plans | Phase 9: Training & Drills | DONE | Planned |
+| 168 | Drill Success Tracker | Phase 9: Training & Drills | DONE | Planned |
+| 169 | Progress Benchmarks | Phase 9: Training & Drills | DONE | Planned |
+| 170 | Unlockable Drill Levels | Phase 9: Training & Drills | DONE | Planned |
+| 171 | Wall Practice Mode | Phase 9: Training & Drills | DONE | Planned |
+| 172 | Partner Drill Matching | Phase 9: Training & Drills | DONE | Planned |
+| 173 | Warm-Up Generator | Phase 9: Training & Drills | DONE | Planned |
+| 174 | Cool-Down and Stretch Routine | Phase 9: Training & Drills | DONE | Planned |
+| 175 | Reaction Time Game | Phase 9: Training & Drills | DONE | Planned |
+| 176 | Target Accuracy Zones | Phase 9: Training & Drills | DONE | Planned |
+| 177 | Coach Homework | Phase 9: Training & Drills | DONE | Planned |
+| 178 | Training Streaks | Phase 9: Training & Drills | DONE | Planned |
+| 179 | Session Logger | Phase 9: Training & Drills | DONE | Planned |
+| 180 | Training Load Balance | Phase 9: Training & Drills | DONE | Planned |
+| 181 | Fitness Profile | Phase 10: Fitness, Health & Recovery | DONE | Planned |
+| 182 | Hydration Reminders | Phase 10: Fitness, Health & Recovery | DONE | Planned |
+| 183 | Injury Prevention Tips | Phase 10: Fitness, Health & Recovery | DONE | Planned |
+| 184 | Recovery Score | Phase 10: Fitness, Health & Recovery | DONE | Planned |
+| 185 | Sleep Integration | Phase 10: Fitness, Health & Recovery | DONE | Planned |
+| 186 | Match-Day Nutrition Tips | Phase 10: Fitness, Health & Recovery | DONE | Planned |
+| 187 | Strength Plan | Phase 10: Fitness, Health & Recovery | DONE | Planned |
+| 188 | Mobility Plan | Phase 10: Fitness, Health & Recovery | DONE | Planned |
+| 189 | Heat Warning | Phase 10: Fitness, Health & Recovery | DONE | Planned |
+| 190 | Rest-Day Recommendations | Phase 10: Fitness, Health & Recovery | DONE | Planned |
+| 191 | Fatigue Early Warning | Phase 10: Fitness, Health & Recovery | DONE | Planned |
+| 192 | Body Metrics Tracker | Phase 10: Fitness, Health & Recovery | DONE | Planned |
+| 193 | Jump Height Test | Phase 10: Fitness, Health & Recovery | DONE | Planned |
+| 194 | Agility Test Scores | Phase 10: Fitness, Health & Recovery | DONE | Planned |
+| 195 | Endurance Benchmark | Phase 10: Fitness, Health & Recovery | DONE | Planned |
+| 196 | Post-Match Stretch Prompt | Phase 10: Fitness, Health & Recovery | DONE | Planned |
+| 197 | Racket-Arm Load Tracker | Phase 10: Fitness, Health & Recovery | DONE | Planned |
+| 198 | Step Count Goals | Phase 10: Fitness, Health & Recovery | DONE | Planned |
+| 199 | Wellness Check-In | Phase 10: Fitness, Health & Recovery | DONE | Planned |
+| 200 | Health Data Controls | Phase 10: Fitness, Health & Recovery | DONE | Planned |
 | 201 | Single Elimination Brackets | Phase 11: Tournaments & Brackets | EXISTS | Verified in Step 0 audit |
 | 202 | Double Elimination | Phase 11: Tournaments & Brackets | EXISTS | Verified in Step 0 audit |
 | 203 | Round Robin plus Knockout | Phase 11: Tournaments & Brackets | EXISTS | Verified in Step 0 audit |

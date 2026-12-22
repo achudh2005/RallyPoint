@@ -37,6 +37,7 @@ import { checkForAppUpdates, UpdateCheckResult } from '../../mobile/updateChecke
 import { UpdateModal } from '../../mobile/UpdateModal.js';
 import { Sparkles, Bug, Archive, RotateCcw, Trash2 } from 'lucide-react';
 import { LiveAlertsSettings } from './LiveAlertsSettings.js';
+import { FeatureHubSheet } from '../hub/FeatureHubSheet.js';
 
 export const AppleProfileScreen: React.FC = () => {
   const { accent, setAccent } = useTheme();
@@ -83,6 +84,7 @@ export const AppleProfileScreen: React.FC = () => {
   const [resetConfirmText, setResetConfirmText] = useState('');
   const [aboutTapCount, setAboutTapCount] = useState(0);
   const [showMvpDebugSheet, setShowMvpDebugSheet] = useState(false);
+  const [showFeatureHub, setShowFeatureHub] = useState(false);
   const [hapticsEnabled, setHapticsEnabled] = useState(true);
   const [rebuilding, setRebuilding] = useState(false);
   const [notificationStatus, setNotificationStatus] = useState<string | null>(null);
@@ -226,6 +228,18 @@ export const AppleProfileScreen: React.FC = () => {
         {/* Appearance Group */}
         <GroupedList>
           <GroupedSection header="Appearance">
+            <GroupedRow
+              title="Pro Hub & Search (500 Features)"
+              subtitle="AI Coach, Vision Lab, Sensors, Drills, Health, Clubs & Flags"
+              leading={<Sparkles className="w-5 h-5 text-emerald-500" />}
+              trailing={<Badge variant="accent" size="sm">Open</Badge>}
+              showChevron
+              onClick={() => {
+                Haptics.selection();
+                setShowFeatureHub(true);
+              }}
+            />
+
             <GroupedRow
               title="Dark Appearance"
               subtitle="Optimized for OLED courtside visibility"
@@ -873,6 +887,11 @@ export const AppleProfileScreen: React.FC = () => {
           );
         })()}
       </BottomSheet>
+
+      <FeatureHubSheet
+        isOpen={showFeatureHub}
+        onClose={() => setShowFeatureHub(false)}
+      />
     </div>
   );
 };

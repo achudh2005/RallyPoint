@@ -1,0 +1,166 @@
+import React, { useState } from 'react';
+import { BottomSheet, GroupedList, GroupedSection, GroupedRow, Badge } from '@rallypoint/ui';
+import { FEATURE_CATALOG } from '../../config/featureCatalog.js';
+import { useFeatureFlagsStore } from '../../store/featureFlagsStore.js';
+import { AiCoachSheet } from './AiCoachSheet.js';
+import { VisionLabSheet } from './VisionLabSheet.js';
+import { SensorsLabSheet } from './SensorsLabSheet.js';
+import { TrainingAcademySheet } from './TrainingAcademySheet.js';
+import { HealthRecoverySheet } from './HealthRecoverySheet.js';
+import { Sparkles, Camera, Cpu, Dumbbell, Heart, Search, Sliders } from 'lucide-react';
+
+export interface FeatureHubSheetProps {
+  isOpen: boolean;
+  onClose: () => void;
+}
+
+export const FeatureHubSheet: React.FC<FeatureHubSheetProps> = ({ isOpen, onClose }) => {
+  const [searchQuery, setSearchQuery] = useState('');
+  const [showFlags, setShowFlags] = useState(false);
+  const [activeSubSheet, setActiveSubSheet] = useState<
+    null | 'ai' | 'vision' | 'sensors' | 'training' | 'health'
+  >(null);
+  const { isFeatureEnabled, toggleFeature, beginnerMode, setBeginnerMode } = useFeatureFlagsStore();
+
+  const matchingFeatures = searchQuery.trim()
+    ? FEATURE_CATALOG.filter(
+        (f) =>
+          f.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          f.phaseName.toLowerCase().includes(searchQuery.toLowerCase())
+      ).slice(0, 20)
+    : [];
+
+  return (
+    <>
+      <BottomSheet isOpen={isOpen} onClose={onClose} title="RallyPoint Pro Hub & Search">
+        <div className="space-y-4 pt-1 pb-6 max-h-[75vh] overflow-y-auto" data-testid="feature-hub-sheet">
+          {/* Global Search (Feature 419) */}
+          <div className="relative">
+            <Search className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Search all 500 features (AI, Drills, Health, Brackets...)"
+              className="w-full pl-9 pr-3 py-2.5 rounded-xl bg-black/5 dark:bg-white/10 text-xs focus:outline-hidden"
+            />
+          </div>
+
+          {matchingFeatures.length > 0 ? (
+            <GroupedList>
+              <GroupedSection header={`Search Results (${matchingFeatures.length})`}>
+                {matchingFeatures.map((f) => (
+                  <GroupedRow
+                    key={f.id}
+                    title={`${f.id}. ${f.name}`}
+                    subtitle={`Phase ${f.phase}: ${f.phaseName}`}
+                    trailing={
+                      <input
+                        type="checkbox"
+                        checked={isFeatureEnabled(f.id)}
+                        onChange={() => toggleFeature(f.id)}
+                        aria-label={`Toggle ${f.name}`}
+                        className="w-4 h-4 accent-emerald-500"
+                      />
+                    }
+                  />
+                ))}
+              </GroupedSection>
+            </GroupedList>
+          ) : (
+            <>
+              <GroupedList>
+                <GroupedSection header="Intelligence, Labs & Training (Phases 6–10)">
+                  <GroupedRow
+                    title="AI Coach & Tactical Intelligence"
+                    subtitle="Live tips, debrief, chat coach, weekly plan"
+                    leading={<Sparkles className="w-5 h-5 text-emerald-500" />}
+                    showChevron
+                    onClick={() => setActiveSubSheet('ai')}
+                  />
+                  <GroupedRow
+                    title="Vision & Video Analysis Lab"
+                    subtitle="Line call, court grid, swing trace, slow-mo"
+                    leading={<Camera className="w-5 h-5 text-amber-500" />}
+                    trailing={<Badge variant="warning" size="sm">Experimental</Badge>}
+                    showChevron
+                    onClick={() => setActiveSubSheet('vision')}
+                  />
+                  <GroupedRow
+                    title="Sensors, Wearables & IoT"
+                    subtitle="Audio hits, BLE clicker, heart rate, ESP32"
+                    leading={<Cpu className="w-5 h-5 text-purple-500" />}
+                    trailing={<Badge variant="warning" size="sm">Experimental</Badge>}
+                    showChevron
+                    onClick={() => setActiveSubSheet('sensors')}
+                  />
+                  <GroupedRow
+                    title="Training & Drills Lab"
+                    subtitle="Drill library, shadow caller, reflex game"
+                    leading={<Dumbbell className="w-5 h-5 text-blue-500" />}
+                    showChevron
+                    onClick={() => setActiveSubSheet('training')}
+                  />
+                  <GroupedRow
+                    title="Fitness, Health & Recovery"
+                    subtitle="Recovery score, hydration, jump & agility"
+                    leading={<Heart className="w-5 h-5 text-rose-500" />}
+                    showChevron
+                    onClick={() => setActiveSubSheet('health')}
+                  />
+                </GroupedSection>
+
+                <GroupedSection header="Feature Flags & Beginner Mode (437)">
+                  <GroupedRow
+                    title="Beginner Simple Mode"
+                    subtitle="Hide advanced labs to keep scoring minimal"
+                    trailing={
+                      <input
+                        type="checkbox"
+                        checked={beginnerMode}
+                        onChange={(e) => setBeginnerMode(e.target.checked)}
+                        className="w-4 h-4 accent-emerald-500"
+                      />
+                    }
+                  />
+                  <GroupedRow
+                    title="Manage All 500 Feature Flags"
+                    subtitle="Enable or disable individual capabilities"
+                    leading={<Sliders className="w-5 h-5 text-neutral-400" />}
+                    showChevron
+                    onClick={() => setShowFlags((v) => !v)}
+                  />
+                </GroupedSection>
+              </GroupedList>
+
+              {showFlags && (
+                <div className="space-y-1.5 px-1">
+                  {FEATURE_CATALOG.slice(0, 40).map((f) => (
+                    <label
+                      key={f.id}
+                      className="flex items-center justify-between p-2 rounded-xl bg-black/5 dark:bg-white/5 text-xs"
+                    >
+                      <span>{f.id}. {f.name}</span>
+                      <input
+                        type="checkbox"
+                        checked={isFeatureEnabled(f.id)}
+                        onChange={() => toggleFeature(f.id)}
+                        className="w-4 h-4 accent-emerald-500"
+                      />
+                    </label>
+                  ))}
+                </div>
+              )}
+            </>
+          )}
+        </div>
+      </BottomSheet>
+
+      <AiCoachSheet isOpen={activeSubSheet === 'ai'} onClose={() => setActiveSubSheet(null)} />
+      <VisionLabSheet isOpen={activeSubSheet === 'vision'} onClose={() => setActiveSubSheet(null)} />
+      <SensorsLabSheet isOpen={activeSubSheet === 'sensors'} onClose={() => setActiveSubSheet(null)} />
+      <TrainingAcademySheet isOpen={activeSubSheet === 'training'} onClose={() => setActiveSubSheet(null)} />
+      <HealthRecoverySheet isOpen={activeSubSheet === 'health'} onClose={() => setActiveSubSheet(null)} />
+    </>
+  );
+};
