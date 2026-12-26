@@ -15,12 +15,35 @@ export const AttendanceCheckInSheet: React.FC<AttendanceCheckInSheetProps> = ({ 
   const today = new Date().toISOString().slice(0, 10);
   const checkedInToday = checkInsByDate[today] || [];
 
+  const handleExportCsv = () => {
+    const nameMap = new Map(communityPlayers.map((p) => [p.id, p.displayName]));
+    const rows = ['Date,PlayerId,PlayerName'];
+    for (const [date, ids] of Object.entries(checkInsByDate).sort(([a], [b]) => b.localeCompare(a))) {
+      for (const id of ids) {
+        const safeName = (nameMap.get(id) || id).replace(/"/g, '""');
+        rows.push(`${date},${id},"${safeName}"`);
+      }
+    }
+    const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `rallypoint-attendance-${today}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <BottomSheet isOpen={isOpen} onClose={onClose} title="Club Attendance & Check-In">
       <div className="space-y-3 pt-1 pb-6 max-h-[75vh] overflow-y-auto text-xs" data-testid="attendance-checkin-sheet">
-        <div className="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex justify-between items-center">
-          <span className="font-bold text-emerald-700 dark:text-emerald-300">Today ({today})</span>
-          <Badge variant="success" size="sm">{checkedInToday.length} Checked In</Badge>
+        <div className="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex justify-between items-center gap-2">
+          <div>
+            <span className="font-bold text-emerald-700 dark:text-emerald-300 block">Today ({today})</span>
+            <Badge variant="success" size="sm">{checkedInToday.length} Checked In</Badge>
+          </div>
+          <Button size="sm" variant="secondary" onClick={handleExportCsv} data-testid="export-attendance-csv-btn">
+            Export Attendance CSV
+          </Button>
         </div>
 
         {activePlayers.length === 0 ? (
