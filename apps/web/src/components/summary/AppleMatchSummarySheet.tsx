@@ -35,6 +35,7 @@ export const AppleMatchSummarySheet: React.FC<AppleMatchSummarySheetProps> = ({
   const [copied, setCopied] = useState(false);
   const [isSubmittingDone, setIsSubmittingDone] = useState(false);
   const { communityPlayers, playerLeaderboards } = useRankingStore();
+  const { startMatch } = useMatchStore();
   const { hydrationCups, updateHealth } = useHealthStore();
   const [hydratedNow, setHydratedNow] = useState(false);
 
@@ -568,6 +569,23 @@ export const AppleMatchSummarySheet: React.FC<AppleMatchSummarySheetProps> = ({
               <span>Share Result</span>
             </>
           )}
+        </Button>
+
+        <Button
+          variant="secondary"
+          fullWidth
+          data-testid="quick-rematch-btn"
+          onClick={() => {
+            Haptics.selection();
+            const nextServerSide: 'A' | 'B' = state.config.initialServerSide === 'A' ? 'B' : 'A';
+            startMatch({
+              ...(state.config as ExtendedMatchConfig),
+              initialServerSide: nextServerSide,
+            });
+            if (onClose) onClose();
+          }}
+        >
+          Rematch
         </Button>
 
         <Button
