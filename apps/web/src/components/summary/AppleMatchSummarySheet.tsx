@@ -15,6 +15,7 @@ import { registerBackHandler } from '../../mobile/backButton.js';
 import { computeMatchAwards, type RankingMatchEvent } from '@rallypoint/ranking';
 import { useMatchStore, type ExtendedMatchConfig } from '../../store/matchStore.js';
 import { useRankingStore } from '../../store/rankingStore.js';
+import { useHealthStore } from '../../store/healthStore.js';
 import { MvpRevealCard } from './MvpRevealCard.js';
 
 export interface AppleMatchSummarySheetProps {
@@ -34,6 +35,8 @@ export const AppleMatchSummarySheet: React.FC<AppleMatchSummarySheetProps> = ({
   const [copied, setCopied] = useState(false);
   const [isSubmittingDone, setIsSubmittingDone] = useState(false);
   const { communityPlayers, playerLeaderboards } = useRankingStore();
+  const { hydrationCups, updateHealth } = useHealthStore();
+  const [hydratedNow, setHydratedNow] = useState(false);
 
   const handleFinish = () => {
     if (isSubmittingDone) return;
@@ -478,7 +481,21 @@ export const AppleMatchSummarySheet: React.FC<AppleMatchSummarySheetProps> = ({
       </div>
 
       {/* Quick WhatsApp Scoreline Formatter (10/25) */}
-      <div>
+      <div className="space-y-2">
+        <button
+          type="button"
+          onClick={() => {
+            Haptics.selection();
+            if (!hydratedNow) {
+              updateHealth({ hydrationCups: hydrationCups + 1 });
+              setHydratedNow(true);
+            }
+          }}
+          className="w-full py-2 rounded-xl bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20 text-xs font-semibold flex items-center justify-between px-3"
+        >
+          <span>💧 Post-Match Hydration ({hydrationCups} cups today)</span>
+          <span className="font-bold">{hydratedNow ? 'Logged ✓' : '+1 Cup'}</span>
+        </button>
         <button
           type="button"
           onClick={() => {
