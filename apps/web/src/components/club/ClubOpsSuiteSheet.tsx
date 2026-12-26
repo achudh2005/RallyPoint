@@ -24,6 +24,8 @@ export const ClubOpsSuiteSheet: React.FC<ClubOpsSuiteSheetProps> = ({ isOpen, on
   const [memName, setMemName] = useState('');
   const [memPlan, setMemPlan] = useState<'MONTHLY' | 'QUARTERLY' | 'ANNUAL'>('MONTHLY');
   const [memExpiry, setMemExpiry] = useState('2027-01-31');
+  const [loanBorrower, setLoanBorrower] = useState('');
+  const [loanItem, setLoanItem] = useState('Loaner Racket');
 
   return (
     <BottomSheet isOpen={isOpen} onClose={onClose} title="Club Operations & Desk">
@@ -140,6 +142,28 @@ export const ClubOpsSuiteSheet: React.FC<ClubOpsSuiteSheetProps> = ({ isOpen, on
             <div key={m.id} className="flex justify-between items-center py-1">
               <span>{m.memberName} ({m.plan})</span>
               <Badge variant="neutral" size="sm">Exp: {m.expiresOn}</Badge>
+            </div>
+          ))}
+        </div>
+
+        {/* Club Equipment Loan & Return Log (15/25) */}
+        <div className="p-3 rounded-2xl bg-black/5 dark:bg-white/5 space-y-2">
+          <span className="font-bold uppercase text-[10px] text-neutral-400">Equipment Loans</span>
+          <div className="grid grid-cols-2 gap-1.5">
+            <input type="text" value={loanBorrower} onChange={(e) => setLoanBorrower(e.target.value)} placeholder="Borrower" className="px-2 py-1.5 rounded-lg bg-white dark:bg-[#1C1C1E]" />
+            <input type="text" value={loanItem} onChange={(e) => setLoanItem(e.target.value)} placeholder="Item" className="px-2 py-1.5 rounded-lg bg-white dark:bg-[#1C1C1E]" />
+          </div>
+          <Button size="sm" variant="secondary" fullWidth onClick={() => { if (!loanBorrower.trim()) return; ops.addLoan(loanBorrower.trim(), loanItem.trim() || 'Racket'); setLoanBorrower(''); }}>
+            Log Equipment Loan
+          </Button>
+          {ops.loans.slice(0, 4).map((ln) => (
+            <div key={ln.id} className="flex justify-between items-center py-1">
+              <span>{ln.borrower} • {ln.item}</span>
+              {ln.returned ? (
+                <Badge variant="success" size="sm">Returned</Badge>
+              ) : (
+                <Button size="sm" variant="primary" onClick={() => ops.markLoanReturned(ln.id)}>Return</Button>
+              )}
             </div>
           ))}
         </div>
