@@ -26,6 +26,7 @@ import { AttendanceCheckInSheet } from '../club/AttendanceCheckInSheet.js';
 import { PairSynergySheet } from '../club/PairSynergySheet.js';
 import { BackupRestoreSheet } from '../profile/BackupRestoreSheet.js';
 import { CourtChecklistSheet } from '../club/CourtChecklistSheet.js';
+import { ClubOpsSuiteSheet } from '../club/ClubOpsSuiteSheet.js';
 import { Sparkles, Camera, Cpu, Dumbbell, Heart, Search, Sliders, Trophy, Award, Tv, BookOpen, Bell, Shield, Users, Box, Activity, Compass } from 'lucide-react';
 
 export interface FeatureHubSheetProps {
@@ -37,7 +38,7 @@ export const FeatureHubSheet: React.FC<FeatureHubSheetProps> = ({ isOpen, onClos
   const [searchQuery, setSearchQuery] = useState('');
   const [showFlags, setShowFlags] = useState(false);
   const [activeSubSheet, setActiveSubSheet] = useState<
-    null | 'ai' | 'vision' | 'sensors' | 'training' | 'health' | 'community' | 'social' | 'broadcast' | 'gear' | 'notifications' | 'security' | 'admin' | 'futuristic' | 'futurePerf' | 'futureArena' | 'futureEco' | 'clubProfile' | 'clubMatchmaking' | 'shuttleSplitter' | 'courtRotation' | 'attendance' | 'pairSynergy' | 'backupRestore' | 'courtChecklist'
+    null | 'ai' | 'vision' | 'sensors' | 'training' | 'health' | 'community' | 'social' | 'broadcast' | 'gear' | 'notifications' | 'security' | 'admin' | 'futuristic' | 'futurePerf' | 'futureArena' | 'futureEco' | 'clubProfile' | 'clubMatchmaking' | 'shuttleSplitter' | 'courtRotation' | 'attendance' | 'pairSynergy' | 'backupRestore' | 'courtChecklist' | 'clubOpsSuite'
   >(null);
   const { isFeatureEnabled, toggleFeature, beginnerMode, setBeginnerMode } = useFeatureFlagsStore();
 
@@ -145,6 +146,13 @@ export const FeatureHubSheet: React.FC<FeatureHubSheetProps> = ({ isOpen, onClos
                     leading={<Sliders className="w-5 h-5 text-emerald-500" />}
                     showChevron
                     onClick={() => setActiveSubSheet('courtChecklist')}
+                  />
+                  <GroupedRow
+                    title="Club Front-Desk & Operations Suite"
+                    subtitle="Guest passes, restring queue, lockers, loans & ledger"
+                    leading={<Users className="w-5 h-5 text-amber-500" />}
+                    showChevron
+                    onClick={() => setActiveSubSheet('clubOpsSuite')}
                   />
                 </GroupedSection>
 
@@ -349,6 +357,7 @@ export const FeatureHubSheet: React.FC<FeatureHubSheetProps> = ({ isOpen, onClos
       <PairSynergySheet isOpen={activeSubSheet === 'pairSynergy'} onClose={() => setActiveSubSheet(null)} />
       <BackupRestoreSheet isOpen={activeSubSheet === 'backupRestore'} onClose={() => setActiveSubSheet(null)} />
       <CourtChecklistSheet isOpen={activeSubSheet === 'courtChecklist'} onClose={() => setActiveSubSheet(null)} />
+      <ClubOpsSuiteSheet isOpen={activeSubSheet === 'clubOpsSuite'} onClose={() => setActiveSubSheet(null)} />
     </>
   );
 };
