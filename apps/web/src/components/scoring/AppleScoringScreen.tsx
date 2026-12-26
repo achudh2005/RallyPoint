@@ -33,6 +33,7 @@ import { nativeNotifications } from '../../mobile/notifications.js';
 import { startVoiceListener, isVoiceRecognitionSupported } from '../../mobile/voiceScoring.js';
 import { watchCompanion } from '../../mobile/watchBridge.js';
 import { useFeatureFlagsStore } from '../../store/featureFlagsStore.js';
+import { useFutureLabsStore } from '../../store/futureLabsStore.js';
 import { PlayerCard } from './PlayerCard.js';
 import { ServiceCourtMiniDiagram } from './ServiceCourtMiniDiagram.js';
 import { WarmupTimerPill } from './WarmupTimerPill.js';
@@ -113,6 +114,7 @@ export const AppleScoringScreen: React.FC = () => {
   const isFeatureEnabled = useFeatureFlagsStore((s) => s.isFeatureEnabled);
   const lockScreenScoreEnabled = useAlertsSettingsStore((s) => s.lockScreenScoreEnabled);
   const gamePointCueEnabled = useAlertsSettingsStore((s) => s.gamePointCueEnabled);
+  const { sunlitHighContrast, updateFuture } = useFutureLabsStore();
   const lastCueKeyRef = useRef<string | null>(null);
 
   const tagTimeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -1570,6 +1572,20 @@ export const AppleScoringScreen: React.FC = () => {
               <span>Medical / Injury Timeout Timer</span>
             </div>
             <span className="text-xs text-slate-400">{showInjuryTimeout ? 'Active' : 'Start'}</span>
+          </button>
+
+          <button
+            onClick={() => {
+              updateFuture({ sunlitHighContrast: !sunlitHighContrast });
+              setShowMoreMenu(false);
+            }}
+            className="w-full flex items-center justify-between p-3.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 text-left text-sm font-medium transition-colors"
+          >
+            <div className="flex items-center gap-3">
+              <Tv className="w-5 h-5 text-amber-500" />
+              <span>High-Contrast Sunlit Mode</span>
+            </div>
+            <span className="text-xs font-bold text-emerald-500">{sunlitHighContrast ? 'ON' : 'OFF'}</span>
           </button>
 
           {isFeatureEnabled(17) && (
