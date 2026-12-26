@@ -1684,6 +1684,15 @@ export const AppleScoringScreen: React.FC = () => {
             <p>• Odd score = Left court</p>
             <p>• 11-point interval in Rally 21 / 8-point in 15</p>
           </div>
+          <div className="bg-emerald-500/10 p-3 rounded-xl border border-emerald-500/20 text-xs space-y-1" data-testid="doubles-service-cheat-card">
+            <p className="font-semibold text-emerald-700 dark:text-emerald-300">
+              Doubles Service-Order Cheat Card:
+            </p>
+            <p>• Even team score → Right-court player serves</p>
+            <p>• Odd team score → Left-court player serves</p>
+            <p>• Serving side wins rally → Same server swaps L/R courts</p>
+            <p>• Receiving side wins rally → Side-out! New serving team checks score parity (no swap)</p>
+          </div>
           <Button
             variant="secondary"
             size="md"
