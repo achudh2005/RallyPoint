@@ -28,6 +28,13 @@ export const ClubOpsSuiteSheet: React.FC<ClubOpsSuiteSheetProps> = ({ isOpen, on
   const [loanItem, setLoanItem] = useState('Loaner Racket');
   const [lostDesc, setLostDesc] = useState('');
   const [lostWhere, setLostWhere] = useState('Court 1');
+  const [ledgerType, setLedgerType] = useState<'INCOME' | 'EXPENSE'>('EXPENSE');
+  const [ledgerLabel, setLedgerLabel] = useState('');
+  const [ledgerAmount, setLedgerAmount] = useState(500);
+
+  const totalIncome = ops.ledger.filter((e) => e.type === 'INCOME').reduce((s, e) => s + e.amountInr, 0);
+  const totalExpense = ops.ledger.filter((e) => e.type === 'EXPENSE').reduce((s, e) => s + e.amountInr, 0);
+  const netBalance = totalIncome - totalExpense;
 
   return (
     <BottomSheet isOpen={isOpen} onClose={onClose} title="Club Operations & Desk">
@@ -197,6 +204,56 @@ export const ClubOpsSuiteSheet: React.FC<ClubOpsSuiteSheetProps> = ({ isOpen, on
               ) : (
                 <Button size="sm" variant="primary" onClick={() => ops.claimLostItem(item.id)}>Claim</Button>
               )}
+            </div>
+          ))}
+        </div>
+
+        {/* Club Expense & Shuttle Budget Ledger */}
+        <div className="p-3 rounded-2xl bg-black/5 dark:bg-white/5 space-y-2" data-testid="club-ledger-section">
+          <div className="flex justify-between items-center">
+            <span className="font-bold uppercase text-[10px] text-neutral-400">Club Shuttle &amp; Expense Ledger</span>
+            <Badge variant={netBalance >= 0 ? 'success' : 'warning'} size="sm">
+              Net: ₹{netBalance}
+            </Badge>
+          </div>
+          <div className="grid grid-cols-2 gap-2 text-[11px]">
+            <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-semibold">
+              Income: ₹{totalIncome}
+            </div>
+            <div className="p-2 rounded-lg bg-rose-500/10 text-rose-700 dark:text-rose-300 font-semibold">
+              Expenses: ₹{totalExpense}
+            </div>
+          </div>
+          <div className="grid grid-cols-3 gap-1.5">
+            <select
+              value={ledgerType}
+              onChange={(e) => setLedgerType(e.target.value as 'INCOME' | 'EXPENSE')}
+              className="px-2 py-1.5 rounded-lg bg-white dark:bg-[#1C1C1E]"
+            >
+              <option value="EXPENSE">Expense</option>
+              <option value="INCOME">Income</option>
+            </select>
+            <input type="text" value={ledgerLabel} onChange={(e) => setLedgerLabel(e.target.value)} placeholder="Shuttle tube / Fee" className="px-2 py-1.5 rounded-lg bg-white dark:bg-[#1C1C1E]" />
+            <input type="number" value={ledgerAmount} onChange={(e) => setLedgerAmount(Number(e.target.value) || 0)} className="px-2 py-1.5 rounded-lg bg-white dark:bg-[#1C1C1E] font-mono" />
+          </div>
+          <Button
+            size="sm"
+            variant="primary"
+            fullWidth
+            onClick={() => {
+              if (!ledgerLabel.trim() || ledgerAmount <= 0) return;
+              ops.addLedgerEntry(ledgerType, ledgerLabel.trim(), ledgerAmount);
+              setLedgerLabel('');
+            }}
+          >
+            Record Ledger Entry
+          </Button>
+          {ops.ledger.slice(0, 5).map((entry) => (
+            <div key={entry.id} className="flex justify-between items-center py-1">
+              <span>{entry.label} ({entry.date})</span>
+              <span className={entry.type === 'INCOME' ? 'text-emerald-600 font-mono font-bold' : 'text-rose-500 font-mono font-bold'}>
+                {entry.type === 'INCOME' ? '+' : '-'}₹{entry.amountInr}
+              </span>
             </div>
           ))}
         </div>
