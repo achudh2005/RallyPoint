@@ -1,6 +1,7 @@
 import React from 'react';
 import { BottomSheet, Badge } from '@rallypoint/ui';
 import { useRankingStore } from '../../store/rankingStore.js';
+import { useClubPlayerStore } from '../../store/clubPlayerStore.js';
 
 export interface PairSynergySheetProps {
   isOpen: boolean;
@@ -9,8 +10,11 @@ export interface PairSynergySheetProps {
 
 export const PairSynergySheet: React.FC<PairSynergySheetProps> = ({ isOpen, onClose }) => {
   const { teamLeaderboards, communityPlayers } = useRankingStore();
+  const { getProfile } = useClubPlayerStore();
   const teams = teamLeaderboards.OVERALL_TEAM || [];
   const activePlayers = communityPlayers.filter((p) => p.status !== 'ARCHIVED');
+  const leftHanders = activePlayers.filter((p) => getProfile(p.id).dominantHand === 'LEFT');
+  const rightHanders = activePlayers.filter((p) => getProfile(p.id).dominantHand === 'RIGHT');
 
   const balancedSplit =
     activePlayers.length >= 4
@@ -25,6 +29,16 @@ export const PairSynergySheet: React.FC<PairSynergySheetProps> = ({ isOpen, onCl
             Suggested Fair 2v2 Split
           </span>
           <p className="font-bold text-sm">{balancedSplit}</p>
+        </div>
+
+        {/* Left + Right Handedness Pairing Advisor (7/25) */}
+        <div className="p-3 rounded-2xl bg-black/5 dark:bg-white/5 space-y-1">
+          <span className="font-bold uppercase text-[10px] text-neutral-400">Left + Right Forehand Center Pairing</span>
+          <p className="text-neutral-600 dark:text-neutral-300">
+            {leftHanders.length > 0 && rightHanders.length > 0
+              ? `Optimal L+R Pair: ${leftHanders[0]!.displayName} (Left) + ${rightHanders[0]!.displayName} (Right)`
+              : `Active roster: ${rightHanders.length} Right-handed, ${leftHanders.length} Left-handed`}
+          </p>
         </div>
 
         <div className="space-y-2">
