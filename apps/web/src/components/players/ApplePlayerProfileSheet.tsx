@@ -476,6 +476,44 @@ export const ApplePlayerProfileSheet: React.FC<ApplePlayerProfileSheetProps> = (
           )}
         </div>
 
+        {/* 7-Day Play-Time & Match Frequency Bar Summary */}
+        {(() => {
+          const now = Date.now();
+          const dayCounts = Array.from({ length: 7 }, (_, idx) => {
+            const d = new Date(now - (6 - idx) * 86400000);
+            const key = d.toISOString().slice(0, 10);
+            const label = d.toLocaleDateString(undefined, { weekday: 'narrow' });
+            const count = matches.filter(
+              (m) =>
+                m.participants.some((p) => p.playerId === player.id) &&
+                new Date(m.endedAt || m.startedAt || 0).toISOString().slice(0, 10) === key
+            ).length;
+            return { key, label, count };
+          });
+          const maxCount = Math.max(1, ...dayCounts.map((d) => d.count));
+          const weeklyMinutes = dayCounts.reduce((s, d) => s + d.count * 25, 0);
+          return (
+            <div className="p-3 rounded-2xl bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/10 space-y-2 text-xs" data-testid="player-weekly-playtime">
+              <div className="flex justify-between items-center">
+                <span className="font-bold uppercase text-[10px] text-neutral-400">7-Day Court Activity</span>
+                <span className="font-mono font-semibold text-emerald-600 dark:text-emerald-400">~{weeklyMinutes} mins</span>
+              </div>
+              <div className="grid grid-cols-7 gap-1.5 items-end h-12 pt-1">
+                {dayCounts.map((d) => (
+                  <div key={d.key} className="flex flex-col items-center gap-1 h-full justify-end">
+                    <div
+                      className="w-full rounded-t bg-emerald-500/80 transition-all"
+                      style={{ height: `${Math.max(10, Math.round((d.count / maxCount) * 100))}%`, opacity: d.count > 0 ? 1 : 0.2 }}
+                      title={`${d.key}: ${d.count} matches`}
+                    />
+                    <span className="text-[9px] text-neutral-400">{d.label}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          );
+        })()}
+
         {/* Progressive Disclosure: Identity, Gear, Radar, Heatmap & QR (Features 42-59) */}
         {extras && (
           <div className="space-y-2">
