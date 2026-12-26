@@ -36,6 +36,7 @@ import { useFeatureFlagsStore } from '../../store/featureFlagsStore.js';
 import { PlayerCard } from './PlayerCard.js';
 import { ServiceCourtMiniDiagram } from './ServiceCourtMiniDiagram.js';
 import { WarmupTimerPill } from './WarmupTimerPill.js';
+import { InjuryTimeoutPill } from './InjuryTimeoutPill.js';
 import { QuickEditSheet } from './QuickEditSheet.js';
 import { PlayerDetailSheet } from './PlayerDetailSheet.js';
 import { computeStreaks, type StreakMilestoneAlert, type StreakAlertsConfig } from '@rallypoint/scoring-rules';
@@ -108,6 +109,7 @@ export const AppleScoringScreen: React.FC = () => {
   const [voiceStatusMsg, setVoiceStatusMsg] = useState<string | null>(null);
   const [showWatchSheet, setShowWatchSheet] = useState(false);
   const [showChallengeSheet, setShowChallengeSheet] = useState(false);
+  const [showInjuryTimeout, setShowInjuryTimeout] = useState(false);
   const isFeatureEnabled = useFeatureFlagsStore((s) => s.isFeatureEnabled);
   const lockScreenScoreEnabled = useAlertsSettingsStore((s) => s.lockScreenScoreEnabled);
   const gamePointCueEnabled = useAlertsSettingsStore((s) => s.gamePointCueEnabled);
@@ -917,6 +919,11 @@ export const AppleScoringScreen: React.FC = () => {
       {/* BWF 2-Minute Knock-Up Warm-Up Timer (Feature 4/10) */}
       {!isCompleted && events.length === 0 && <WarmupTimerPill />}
 
+      {/* Medical / Injury Timeout Timer (Feature 5/25) */}
+      {!isCompleted && showInjuryTimeout && (
+        <InjuryTimeoutPill onDismiss={() => setShowInjuryTimeout(false)} />
+      )}
+
       {/* Main Scoring Arena */}
       <main className="flex-1 flex flex-col landscape:flex-row overflow-hidden relative">
         {/* Landscape Left Column: Side A Player Cards */}
@@ -1550,6 +1557,20 @@ export const AppleScoringScreen: React.FC = () => {
               </span>
             </button>
           )}
+
+          <button
+            onClick={() => {
+              setShowInjuryTimeout((v) => !v);
+              setShowMoreMenu(false);
+            }}
+            className="w-full flex items-center justify-between p-3.5 rounded-xl hover:bg-black/5 dark:hover:bg-white/5 text-left text-sm font-medium transition-colors"
+          >
+            <div className="flex items-center gap-3">
+              <AlertCircle className="w-5 h-5 text-rose-500" />
+              <span>Medical / Injury Timeout Timer</span>
+            </div>
+            <span className="text-xs text-slate-400">{showInjuryTimeout ? 'Active' : 'Start'}</span>
+          </button>
 
           {isFeatureEnabled(17) && (
             <button
