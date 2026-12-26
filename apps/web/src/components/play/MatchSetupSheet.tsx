@@ -61,6 +61,14 @@ export const MatchSetupSheet: React.FC<MatchSetupSheetProps> = ({
   // Step 3: Who serves first?
   const [firstServerSide, setFirstServerSide] = useState<'A' | 'B'>('A');
   const [isFlippingCoin, setIsFlippingCoin] = useState(false);
+  const [tossStats, setTossStats] = useState<{ sideA: number; sideB: number }>(() => {
+    try {
+      const raw = localStorage.getItem('rallypoint_toss_history_v1');
+      return raw ? JSON.parse(raw) : { sideA: 0, sideB: 0 };
+    } catch {
+      return { sideA: 0, sideB: 0 };
+    }
+  });
 
   // Filtered active players (exclude archived & hidden)
   const activePlayers = communityPlayers.filter(
@@ -112,6 +120,16 @@ export const MatchSetupSheet: React.FC<MatchSetupSheetProps> = ({
     setTimeout(() => {
       const pick = Math.random() < 0.5 ? 'A' : 'B';
       setFirstServerSide(pick);
+      setTossStats((prev) => {
+        const next = {
+          sideA: prev.sideA + (pick === 'A' ? 1 : 0),
+          sideB: prev.sideB + (pick === 'B' ? 1 : 0),
+        };
+        try {
+          localStorage.setItem('rallypoint_toss_history_v1', JSON.stringify(next));
+        } catch {}
+        return next;
+      });
       setIsFlippingCoin(false);
       Haptics.pointScored();
     }, 450);
@@ -769,8 +787,8 @@ export const MatchSetupSheet: React.FC<MatchSetupSheetProps> = ({
               </button>
             </div>
 
-            {/* Coin Flip Button */}
-            <div className="flex justify-center">
+            {/* Coin Flip Button & Toss History (4/25) */}
+            <div className="flex flex-col items-center gap-1.5">
               <Button
                 variant="glass"
                 size="md"
@@ -788,6 +806,11 @@ export const MatchSetupSheet: React.FC<MatchSetupSheetProps> = ({
               >
                 {isFlippingCoin ? 'Flipping...' : 'Flip a Coin'}
               </Button>
+              {tossStats.sideA + tossStats.sideB > 0 && (
+                <span className="text-[10px] text-neutral-400">
+                  Club Toss History: Side A {tossStats.sideA} • Side B {tossStats.sideB}
+                </span>
+              )}
             </div>
 
             {/* Head-to-Head Quick Preview (Feature 5/10) */}
