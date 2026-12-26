@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { BottomSheet, Button, Badge } from '@rallypoint/ui';
 import { useClubOpsStore } from '../../store/clubOpsStore.js';
+import { useRankingStore } from '../../store/rankingStore.js';
 
 export interface ClubOpsSuiteSheetProps {
   isOpen: boolean;
@@ -9,6 +10,10 @@ export interface ClubOpsSuiteSheetProps {
 
 export const ClubOpsSuiteSheet: React.FC<ClubOpsSuiteSheetProps> = ({ isOpen, onClose }) => {
   const ops = useClubOpsStore();
+  const { playerLeaderboards } = useRankingStore();
+  const streakLeaders = [...(playerLeaderboards.OVERALL || [])]
+    .sort((a, b) => (b.stats.longestWinStreak || 0) - (a.stats.longestWinStreak || 0))
+    .slice(0, 5);
   const [guestName, setGuestName] = useState('');
   const [sponsorName, setSponsorName] = useState('');
   const [guestFee, setGuestFee] = useState(150);
@@ -77,6 +82,21 @@ export const ClubOpsSuiteSheet: React.FC<ClubOpsSuiteSheetProps> = ({ isOpen, on
               </button>
             </div>
           ))}
+        </div>
+
+        {/* Monthly Win-Streak Leaderboard (6/25) */}
+        <div className="p-3 rounded-2xl bg-black/5 dark:bg-white/5 space-y-1.5">
+          <span className="font-bold uppercase text-[10px] text-neutral-400">Club Win-Streak Leaders</span>
+          {streakLeaders.length === 0 ? (
+            <p className="text-neutral-400">Play matches to populate club win-streak leaders.</p>
+          ) : (
+            streakLeaders.map((p, idx) => (
+              <div key={p.id} className="flex justify-between items-center py-1">
+                <span>#{idx + 1} {p.name}</span>
+                <Badge variant="warning" size="sm">🔥 {p.stats.longestWinStreak || 0} Streak</Badge>
+              </div>
+            ))
+          )}
         </div>
       </div>
     </BottomSheet>
