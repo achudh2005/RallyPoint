@@ -29,6 +29,13 @@ export const CourtChecklistSheet: React.FC<CourtChecklistSheetProps> = ({ isOpen
             </label>
           ))}
         </div>
+
+        {/* Net Height & Court Calibration Quick-Guide (12/25) */}
+        <div className="p-3 rounded-2xl bg-black/5 dark:bg-white/5 space-y-1 text-[11px] text-neutral-500">
+          <p className="font-bold text-neutral-700 dark:text-neutral-200">BWF Court &amp; Net Specs</p>
+          <p>• Net at posts: <strong>1.55m (5 ft 1 in)</strong> • Net at center: <strong>1.524m (5 ft)</strong></p>
+          <p>• Court size: <strong>13.4m × 6.1m</strong> (Doubles) • <strong>5.18m</strong> width (Singles)</p>
+        </div>
       </div>
     </BottomSheet>
   );
