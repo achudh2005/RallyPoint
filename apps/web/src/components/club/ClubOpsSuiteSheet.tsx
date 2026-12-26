@@ -26,6 +26,8 @@ export const ClubOpsSuiteSheet: React.FC<ClubOpsSuiteSheetProps> = ({ isOpen, on
   const [memExpiry, setMemExpiry] = useState('2027-01-31');
   const [loanBorrower, setLoanBorrower] = useState('');
   const [loanItem, setLoanItem] = useState('Loaner Racket');
+  const [lostDesc, setLostDesc] = useState('');
+  const [lostWhere, setLostWhere] = useState('Court 1');
 
   return (
     <BottomSheet isOpen={isOpen} onClose={onClose} title="Club Operations & Desk">
@@ -163,6 +165,37 @@ export const ClubOpsSuiteSheet: React.FC<ClubOpsSuiteSheetProps> = ({ isOpen, on
                 <Badge variant="success" size="sm">Returned</Badge>
               ) : (
                 <Button size="sm" variant="primary" onClick={() => ops.markLoanReturned(ln.id)}>Return</Button>
+              )}
+            </div>
+          ))}
+        </div>
+
+        {/* Club Lost & Found Item Board */}
+        <div className="p-3 rounded-2xl bg-black/5 dark:bg-white/5 space-y-2" data-testid="lost-found-section">
+          <span className="font-bold uppercase text-[10px] text-neutral-400">Lost &amp; Found Board</span>
+          <div className="grid grid-cols-2 gap-1.5">
+            <input type="text" value={lostDesc} onChange={(e) => setLostDesc(e.target.value)} placeholder="Item description" className="px-2 py-1.5 rounded-lg bg-white dark:bg-[#1C1C1E]" />
+            <input type="text" value={lostWhere} onChange={(e) => setLostWhere(e.target.value)} placeholder="Found at (e.g. Court 1)" className="px-2 py-1.5 rounded-lg bg-white dark:bg-[#1C1C1E]" />
+          </div>
+          <Button
+            size="sm"
+            variant="secondary"
+            fullWidth
+            onClick={() => {
+              if (!lostDesc.trim()) return;
+              ops.addLostItem(lostDesc.trim(), lostWhere.trim() || 'Club');
+              setLostDesc('');
+            }}
+          >
+            Log Found Item
+          </Button>
+          {ops.lostItems.slice(0, 5).map((item) => (
+            <div key={item.id} className="flex justify-between items-center py-1">
+              <span>{item.description} • {item.foundAt}</span>
+              {item.claimed ? (
+                <Badge variant="success" size="sm">Claimed</Badge>
+              ) : (
+                <Button size="sm" variant="primary" onClick={() => ops.claimLostItem(item.id)}>Claim</Button>
               )}
             </div>
           ))}
