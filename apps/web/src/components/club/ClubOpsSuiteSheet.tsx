@@ -20,6 +20,7 @@ export const ClubOpsSuiteSheet: React.FC<ClubOpsSuiteSheetProps> = ({ isOpen, on
   const [restringPlayer, setRestringPlayer] = useState('');
   const [restringRacket, setRestringRacket] = useState('');
   const [restringTension, setRestringTension] = useState(26);
+  const [lockerMember, setLockerMember] = useState('');
 
   return (
     <BottomSheet isOpen={isOpen} onClose={onClose} title="Club Operations & Desk">
@@ -97,6 +98,24 @@ export const ClubOpsSuiteSheet: React.FC<ClubOpsSuiteSheetProps> = ({ isOpen, on
               </div>
             ))
           )}
+        </div>
+
+        {/* Club Locker & Kit Storage Assignment (8/25) */}
+        <div className="p-3 rounded-2xl bg-black/5 dark:bg-white/5 space-y-2">
+          <span className="font-bold uppercase text-[10px] text-neutral-400">Club Lockers</span>
+          <input type="text" value={lockerMember} onChange={(e) => setLockerMember(e.target.value)} placeholder="Member name for locker..." className="w-full px-2.5 py-1.5 rounded-lg bg-white dark:bg-[#1C1C1E]" />
+          {ops.lockers.map((lk) => (
+            <div key={lk.id} className="flex justify-between items-center py-1">
+              <span>{lk.lockerNumber} • {lk.occupied ? lk.memberName : 'Available'}</span>
+              {lk.occupied ? (
+                <Button size="sm" variant="secondary" onClick={() => ops.releaseLocker(lk.id)}>Release</Button>
+              ) : (
+                <Button size="sm" variant="primary" onClick={() => { if (!lockerMember.trim()) return; ops.assignLocker(lk.lockerNumber, lockerMember.trim()); setLockerMember(''); }}>
+                  Assign
+                </Button>
+              )}
+            </div>
+          ))}
         </div>
       </div>
     </BottomSheet>
