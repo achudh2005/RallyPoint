@@ -477,6 +477,28 @@ export const AppleMatchSummarySheet: React.FC<AppleMatchSummarySheetProps> = ({
         </button>
       </div>
 
+      {/* Quick WhatsApp Scoreline Formatter (10/25) */}
+      <div>
+        <button
+          type="button"
+          onClick={() => {
+            Haptics.selection();
+            const scores = gameBreakdowns.map((g) => `${g.scoreA}-${g.scoreB}`).join(', ');
+            const mvpLine = awards.mvp ? `\n🌟 *MVP:* ${awards.mvp.name} (${awards.mvp.mvpScore.toFixed(1)} pts)` : '';
+            const fighterLine = awards.fighter ? `\n🛡️ *Fighter:* ${awards.fighter.name}` : '';
+            const waText = `🏸 *${teamAName} vs ${teamBName}*\n🏆 *Winner:* ${winner} (${state.gamesWonA}-${state.gamesWonB})\n📊 *Scores:* ${scores}${mvpLine}${fighterLine}`;
+            if (typeof navigator !== 'undefined' && navigator.clipboard) {
+              navigator.clipboard.writeText(waText);
+            }
+            setCopied(true);
+            setTimeout(() => setCopied(false), 2000);
+          }}
+          className="w-full py-2.5 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 text-xs font-bold hover:bg-emerald-500/20 transition-colors"
+        >
+          {copied ? '✓ Copied WhatsApp Summary!' : 'Copy WhatsApp Scoreline'}
+        </button>
+      </div>
+
       {/* Actions */}
       <div className="flex gap-2 pt-2">
         <Button
