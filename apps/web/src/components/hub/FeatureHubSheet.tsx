@@ -25,6 +25,7 @@ import { CourtRotationSheet } from '../club/CourtRotationSheet.js';
 import { AttendanceCheckInSheet } from '../club/AttendanceCheckInSheet.js';
 import { PairSynergySheet } from '../club/PairSynergySheet.js';
 import { BackupRestoreSheet } from '../profile/BackupRestoreSheet.js';
+import { CourtChecklistSheet } from '../club/CourtChecklistSheet.js';
 import { Sparkles, Camera, Cpu, Dumbbell, Heart, Search, Sliders, Trophy, Award, Tv, BookOpen, Bell, Shield, Users, Box, Activity, Compass } from 'lucide-react';
 
 export interface FeatureHubSheetProps {
@@ -36,7 +37,7 @@ export const FeatureHubSheet: React.FC<FeatureHubSheetProps> = ({ isOpen, onClos
   const [searchQuery, setSearchQuery] = useState('');
   const [showFlags, setShowFlags] = useState(false);
   const [activeSubSheet, setActiveSubSheet] = useState<
-    null | 'ai' | 'vision' | 'sensors' | 'training' | 'health' | 'community' | 'social' | 'broadcast' | 'gear' | 'notifications' | 'security' | 'admin' | 'futuristic' | 'futurePerf' | 'futureArena' | 'futureEco' | 'clubProfile' | 'clubMatchmaking' | 'shuttleSplitter' | 'courtRotation' | 'attendance' | 'pairSynergy' | 'backupRestore'
+    null | 'ai' | 'vision' | 'sensors' | 'training' | 'health' | 'community' | 'social' | 'broadcast' | 'gear' | 'notifications' | 'security' | 'admin' | 'futuristic' | 'futurePerf' | 'futureArena' | 'futureEco' | 'clubProfile' | 'clubMatchmaking' | 'shuttleSplitter' | 'courtRotation' | 'attendance' | 'pairSynergy' | 'backupRestore' | 'courtChecklist'
   >(null);
   const { isFeatureEnabled, toggleFeature, beginnerMode, setBeginnerMode } = useFeatureFlagsStore();
 
@@ -137,6 +138,13 @@ export const FeatureHubSheet: React.FC<FeatureHubSheetProps> = ({ isOpen, onClos
                     leading={<Shield className="w-5 h-5 text-blue-500" />}
                     showChevron
                     onClick={() => setActiveSubSheet('backupRestore')}
+                  />
+                  <GroupedRow
+                    title="Court Lighting & Session Checklist"
+                    subtitle="Lights, 1.55m net check, AC, water & first-aid"
+                    leading={<Sliders className="w-5 h-5 text-emerald-500" />}
+                    showChevron
+                    onClick={() => setActiveSubSheet('courtChecklist')}
                   />
                 </GroupedSection>
 
@@ -340,6 +348,7 @@ export const FeatureHubSheet: React.FC<FeatureHubSheetProps> = ({ isOpen, onClos
       <AttendanceCheckInSheet isOpen={activeSubSheet === 'attendance'} onClose={() => setActiveSubSheet(null)} />
       <PairSynergySheet isOpen={activeSubSheet === 'pairSynergy'} onClose={() => setActiveSubSheet(null)} />
       <BackupRestoreSheet isOpen={activeSubSheet === 'backupRestore'} onClose={() => setActiveSubSheet(null)} />
+      <CourtChecklistSheet isOpen={activeSubSheet === 'courtChecklist'} onClose={() => setActiveSubSheet(null)} />
     </>
   );
 };
