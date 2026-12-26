@@ -339,6 +339,39 @@ export const AppleMatchSummarySheet: React.FC<AppleMatchSummarySheetProps> = ({
         </div>
       </div>
 
+      {/* Multi-Game Momentum Shift Counter (16/25) */}
+      {(() => {
+        let sA = 0;
+        let sB = 0;
+        let leadChanges = 0;
+        let prevLeader: 'A' | 'B' | null = null;
+        let maxLeadA = 0;
+        let maxLeadB = 0;
+        for (const ev of pointEvents as any[]) {
+          const side = ev.resultingWinnerSide || (ev.action === 'DROP' ? (ev.side === 'A' ? 'B' : 'A') : ev.side);
+          if (side === 'A') sA++;
+          else if (side === 'B') sB++;
+          maxLeadA = Math.max(maxLeadA, sA - sB);
+          maxLeadB = Math.max(maxLeadB, sB - sA);
+          const leader: 'A' | 'B' | null = sA > sB ? 'A' : sB > sA ? 'B' : prevLeader;
+          if (prevLeader && leader && leader !== prevLeader) leadChanges++;
+          prevLeader = leader;
+        }
+        const biggestComeback = winnerSide === 'A' ? maxLeadB : maxLeadA;
+        return (
+          <div className="grid grid-cols-2 gap-2 text-xs" data-testid="momentum-shift-counter">
+            <div className="p-2.5 rounded-xl bg-black/5 dark:bg-white/5 flex justify-between items-center">
+              <span className="text-neutral-400">Lead Changes</span>
+              <span className="font-mono font-bold text-amber-500">{leadChanges}</span>
+            </div>
+            <div className="p-2.5 rounded-xl bg-black/5 dark:bg-white/5 flex justify-between items-center">
+              <span className="text-neutral-400">Comeback Deficit</span>
+              <span className="font-mono font-bold text-emerald-500">{Math.max(0, biggestComeback)} pts</span>
+            </div>
+          </div>
+        );
+      })()}
+
       {/* Official Match MVP Reveal (Single Source of Truth) */}
       <MvpRevealCard awards={awards} matchTitle={`${teamAName} vs ${teamBName}`} />
 
