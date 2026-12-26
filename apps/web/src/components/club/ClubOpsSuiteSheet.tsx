@@ -21,6 +21,9 @@ export const ClubOpsSuiteSheet: React.FC<ClubOpsSuiteSheetProps> = ({ isOpen, on
   const [restringRacket, setRestringRacket] = useState('');
   const [restringTension, setRestringTension] = useState(26);
   const [lockerMember, setLockerMember] = useState('');
+  const [memName, setMemName] = useState('');
+  const [memPlan, setMemPlan] = useState<'MONTHLY' | 'QUARTERLY' | 'ANNUAL'>('MONTHLY');
+  const [memExpiry, setMemExpiry] = useState('2027-01-31');
 
   return (
     <BottomSheet isOpen={isOpen} onClose={onClose} title="Club Operations & Desk">
@@ -114,6 +117,29 @@ export const ClubOpsSuiteSheet: React.FC<ClubOpsSuiteSheetProps> = ({ isOpen, on
                   Assign
                 </Button>
               )}
+            </div>
+          ))}
+        </div>
+
+        {/* Club Membership Expiry & Renewal Alerts (11/25) */}
+        <div className="p-3 rounded-2xl bg-black/5 dark:bg-white/5 space-y-2">
+          <span className="font-bold uppercase text-[10px] text-neutral-400">Memberships &amp; Renewals</span>
+          <div className="grid grid-cols-3 gap-1.5">
+            <input type="text" value={memName} onChange={(e) => setMemName(e.target.value)} placeholder="Member" className="px-2 py-1.5 rounded-lg bg-white dark:bg-[#1C1C1E]" />
+            <select value={memPlan} onChange={(e) => setMemPlan(e.target.value as any)} className="px-2 py-1.5 rounded-lg bg-white dark:bg-[#1C1C1E]">
+              <option value="MONTHLY">Monthly</option>
+              <option value="QUARTERLY">Quarterly</option>
+              <option value="ANNUAL">Annual</option>
+            </select>
+            <input type="date" value={memExpiry} onChange={(e) => setMemExpiry(e.target.value)} className="px-2 py-1.5 rounded-lg bg-white dark:bg-[#1C1C1E]" />
+          </div>
+          <Button size="sm" variant="primary" fullWidth onClick={() => { if (!memName.trim()) return; ops.addMembership(memName.trim(), memPlan, memExpiry); setMemName(''); }}>
+            Add Membership
+          </Button>
+          {ops.memberships.slice(0, 4).map((m) => (
+            <div key={m.id} className="flex justify-between items-center py-1">
+              <span>{m.memberName} ({m.plan})</span>
+              <Badge variant="neutral" size="sm">Exp: {m.expiresOn}</Badge>
             </div>
           ))}
         </div>
