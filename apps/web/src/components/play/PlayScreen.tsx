@@ -14,6 +14,7 @@ import { useMatchTemplatesStore, type MatchTemplate } from '../../store/matchTem
 import { MatchSetupSheet } from './MatchSetupSheet.js';
 import { SpecialModesSheet } from './SpecialModesSheet.js';
 import { ClubNoticeboardCard } from '../club/ClubNoticeboardCard.js';
+import { ClubMilestonesBanner } from '../club/ClubMilestonesBanner.js';
 import { Play, Trophy, Clock, ChevronRight, Zap, Trash2, Gamepad2 } from 'lucide-react';
 
 export interface PlayScreenProps {
@@ -144,6 +145,7 @@ export const PlayScreen: React.FC<PlayScreenProps> = ({ onStartMatch, onViewMatc
       )}
 
       {/* Quick Match Templates (Feature 19) */}
+      <ClubMilestonesBanner />
       <ClubNoticeboardCard />
       {templates.length > 0 && (
         <div className="mt-3">
