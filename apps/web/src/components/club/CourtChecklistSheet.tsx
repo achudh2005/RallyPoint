@@ -36,6 +36,15 @@ export const CourtChecklistSheet: React.FC<CourtChecklistSheetProps> = ({ isOpen
           <p>• Net at posts: <strong>1.55m (5 ft 1 in)</strong> • Net at center: <strong>1.524m (5 ft)</strong></p>
           <p>• Court size: <strong>13.4m × 6.1m</strong> (Doubles) • <strong>5.18m</strong> width (Singles)</p>
         </div>
+
+        {/* Club Rules & Etiquette Poster (24/25) */}
+        <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/20 space-y-1 text-[11px]" data-testid="club-etiquette-poster">
+          <p className="font-bold text-amber-700 dark:text-amber-300 uppercase text-[10px]">Club Rules &amp; Court Etiquette</p>
+          <p>• Wear non-marking indoor badminton shoes only on wooden/synthetic mats.</p>
+          <p>• Wait behind the baseline until an adjacent rally finishes before crossing.</p>
+          <p>• Call lines honestly; replay a let if both sides are unsure.</p>
+          <p>• Rotate courts fairly after each completed game during peak hours.</p>
+        </div>
       </div>
     </BottomSheet>
   );
