@@ -44,6 +44,7 @@ export const MatchSetupSheet: React.FC<MatchSetupSheetProps> = ({
   const [systemType, setSystemType] = useState<'RALLY' | 'SERVICE'>('RALLY');
   const [targetScore, setTargetScore] = useState<'21' | '15' | '11'>('21');
   const [bestOf, setBestOf] = useState<1 | 3 | 5>(3);
+  const [shuttleSpeed, setShuttleSpeed] = useState<'76' | '77' | '78'>('77');
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [useCustomRules, setUseCustomRules] = useState(false);
   const [customTarget, setCustomTarget] = useState(21);
@@ -509,6 +510,22 @@ export const MatchSetupSheet: React.FC<MatchSetupSheetProps> = ({
                   { id: '1', label: '1 Game' },
                   { id: '3', label: 'Best of 3' },
                   { id: '5', label: 'Best of 5' },
+                ]}
+              />
+            </div>
+
+            {/* Shuttlecock Speed Selector (9/25) */}
+            <div className="bg-white dark:bg-[#1C1C1E] p-3 rounded-2xl border border-neutral-200/60 dark:border-neutral-800/80 space-y-2">
+              <label className="text-[13px] font-semibold text-neutral-600 dark:text-neutral-400">
+                Shuttlecock Speed (BWF):
+              </label>
+              <SegmentedControl
+                value={shuttleSpeed}
+                onChange={(val: string) => setShuttleSpeed(val as '76' | '77' | '78')}
+                options={[
+                  { id: '76', label: '76 (Slow)' },
+                  { id: '77', label: '77 (Medium)' },
+                  { id: '78', label: '78 (Fast)' },
                 ]}
               />
             </div>
